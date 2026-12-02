@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3864">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Система">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAExklEQVR42u2d23EbMQxFZcz2EZcR9RNVpYLUhkrJrzPOeLgPghcX537bWhI8C3BBgvz49fvPDaH/KTABAg4EHAg4EHAg4EDAgYADAQcCDgQcCAEHAg4EHAg4EHAg4EDAgYADAQcCDoSAAwEHAg4EHAg4EHAg4EDAgdy0te35+/Uc/+PP+6OhiT6aHMGwCwVw8YfjciC6gWIIRxoT9pRYwbEQC0tEHOAQYcKPktpwyGLhgUhVOEpgUR2RgAzabOI5Kpq4rgupBMe1ZOwapIWPBo6MsblwSNTa0xeOkyMxdQyU2+YPx2HrJ9u9SjtN4KhobjNEROE4YGUp+1Zv/002z2Fg2QPtEfxKl/Mce20kPqcr3R0tOFx3ZxXtV2BBtSijE18CMuBDOqyM28JgH02hzgZLVvRCF47BN8lpe+ZgX5YHl4AM+FCEoy0ZVfgIIjS9k4Nj5IXoUFU20sdVziMgAz6oskcV4MBtVHEeARnwcatyPofa9r7M9nzeH1K7OraGVSe7mvH1jxVc2vv1TGtGtHIb79fzDKAn/71c5iOauI0LxzUBERFLhr3bmDSW8xBhJ1geGRVfYhE+wjim5DzUuGsbR8Vd9Ti/9Ez45RJWzRaTK/ETuhn4jBvHh8iGleXe+IcGrB3s5QnT6bvPM2PKvPqGVZUTa7P70TCgfN4fe226619sgkt4xJScYpB8PtbG3I018QM/YjbxXOM5dNJQ176COnsvpj4lOnynzHhQ6cZ3mZAqe/jq0SeYalBT4wnH8k1+CkluvlayOeu5yTnPc/z80iRYf7wY9XtTx/fyLO/IPOcUOIw+C2mN4Dg/ciO/kPMU4ND6SBkfM6naFuBAwFEnJPWcfOA5EHAg4EDAgYBDZjWuZzYdz4H6wXFh5sp76dUTjvOufuQXcp4CHPUIa75wH34LzQeOz/7e1PFCleUdmUcwm31wEqZhZflU0XvBNlhju1FT7wqH8qtZPVRFh7KOSQfG2Re/hMGrk1+cqHNI99SnbN02+Jy0ZqtdP+ExW8w5HCH/1s++d7ytcrAHzpfd9S82KZOMS4czE3wHXrVrzwTL7M5sCrdW1wDUmkZ0v1fWLLVgloMPvyT3qhFKjo8J3dyMV9HS3DIVb/XMZ5CGWvvQ8J58LT+8pfQcOewn5weOpF34s1JfT9HnO+KqBszDQs2S0erL/uS4JmDR9+pQkXtTvw5wua1cme3ZBNOCyff8khJVCSual7ZXISMZ5eDSdsigqAkVgQPnoe82VnoO+BAno0BY8eZDvHcF7ltx5UPn+Ozad7z58aFPhkRYachHCTKKfcp68FGoFxm7z5Vv9aWPBTzHvPuhIcMhrBjzUdQvqoSVw6MuHmJKd0cODoU6M3qh+7VywEZqUcaDb0XPcXK8F1q5YptLwlHL3GZY1IDjfMiYan3ltrWA46opxYUjodae1nAsr7f2KPV2hsNjeaVQ7r8YHKURKbckFFiZNlt5jloupO7pHbXhEEek+qEuDnCoUcJRkyDif/6TIRz5lLieCeYMx1RQOtzs1AWOnrtWgQPdSIIh4EDAgYADAQcCDgQcCAEHAg4EHAg4EHAg4EDAgYADAQcCDgQcCAEHAg4EHAg4EHAg4EDAgYADAQcCDoT+0V/lbJ/7FpIb/wAAAABJRU5ErkJggg==">
+<title>Система</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c1e21;--mute:#6b7280;--line:#e3e5e8;--acc:#1f3864;--accInk:#fff;--ok:#1f8a4c;--warn:#b45309;--bad:#b42318;--soft:#eef2fa}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#1a1d23;--ink:#eceef1;--mute:#9aa3af;--line:#2b2f37;--acc:#6f9bff;--accInk:#0b1220;--ok:#4cc77f;--warn:#f0a04b;--bad:#ff7b72;--soft:#222834}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:14px 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:15px;margin:0 0 10px}h3{margin:0 0 10px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.btn.danger{color:var(--bad)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.seg{display:flex;gap:6px;margin:4px 0 6px}.seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.seg button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
+.lab{font-size:14px;font-weight:600;margin-top:10px}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+.bar.done i{background:var(--ok)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft)}
+.badge.ok{background:var(--ok);color:#fff}
+.sig{padding:9px 11px;border-radius:10px;background:var(--soft);margin-bottom:8px;font-size:14px}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--soft);margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:center}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:8px 0;min-height:56px}
+.nav button b{display:block;font-size:20px;font-weight:400}.nav button.on{color:var(--acc);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="nav" id="nav"></nav>
+<script>
+(function(){
+'use strict';
+var KEY='sistema_v1';
+var TA='Привет! Смотрел твои ролики, мне зашёл формат [название/тема]. Я монтирую горизонтальные видео, делаю быстро (ролик за 1-2 дня). Могу сделать один тестовый ролик по твоему материалу бесплатно, чтобы ты оценил стиль. Если понравится, обсудим цену. Пример моей работы: [ссылка]. Интересно?';
+var TB='Здравствуйте! Заметил, что у вас в [сообщество/магазин] мало видео, а у конкурентов они хорошо заходят. Я делаю короткие ролики для товаров и соцсетей: монтаж, подпись, формат под ВК и YouTube. Могу бесплатно собрать один ролик по вашему товару, чтобы вы оценили результат. Пример: [ссылка]. Подскажете, кому можно отправить?';
+var ITALY=['Как CIMEA оценивает диплом СПО (9 классов + колледж): нужно ли 12 лет обучения и что именно в дипломе','Проверить в дипломе / приложении формулировку про среднее общее образование','Список 3 вузов с программами на английском в нужной сфере','Требования к иностранцам и сроки предварительной регистрации на Universitaly (набор 2027)','Нужен ли сертификат английского (B2) и сколько стоит','Стипендия DSU и ISEE Parificato: какие документы семьи нужны','Спросить у семьи реальную цифру помощи в год и на сколько лет','Виза D: требования консульства Италии (проверить актуально)'];
+var ST=['Нет ответа','Ответил','Интерес','Отказ','Пробный ролик','Оплата'];
+var KINDS=['Блогер','Малый бизнес','Знакомый','Футбольная команда','Другое'];
+var CHANS=['VK','Telegram','Instagram','Другое'];
+var VERS=['A','B','C','D'];
+var FT=['Тренировка','Игра','Зал','Свободная игра'];
+var PLAT=['Avito','BricksApp','Другое'];
+var ITST=['Не начато','В процессе','Готово'];
+var DEC=['Взять','Отложить','Отбросить'];
+var WD=['вс','пн','вт','ср','чт','пт','сб'];
+
+function DEF(){return {days:{},football:[],lego:[],msgs:[],templates:{A:TA,B:TB,C:'',D:''},
+ italy:ITALY.map(function(t){return {t:t,s:'Не начато',n:''}}),ideas:[],reviews:{},
+ goals:{minDays:6,football:5,msgs:25,legoMonth:59000},
+ cps:[{t:'Футбол: есть ли кайф? LEGO: продаётся ли?',d:'2026-12-15'},{t:'Монтаж: есть ли отклик?',d:'2026-12-16'},{t:'Итоги месяца',d:'2026-12-30'}],
+ last:{},lastBackup:''};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);var d=DEF();for(var k in o)d[k]=o[k];return d;}}catch(e){}return DEF();}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Не удалось сохранить: нет места или запрещено');}}
+
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return String(n).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function todayISO(){return iso(new Date())}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function weekStart(s){var d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
+function ru(s){var d=parse(s);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
+function ruY(s){return ru(s)+'.'+parse(s).getFullYear()}
+function daysLeft(s){return Math.round((parse(s)-parse(todayISO()))/864e5)}
+function num(v){return v===''||v==null||isNaN(v)?null:Number(v)}
+function avg(a){var v=a.map(num).filter(function(x){return x!==null});return v.length?v.reduce(function(p,c){return p+c},0)/v.length:null}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toString().replace('.',',')}
+function money(v){return Math.round(v||0).toLocaleString('ru-RU')+' ₽'}
+function pct(v){return v==null?'—':Math.round(v*100)+'%'}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function replied(m){return !!m.status&&m.status!=='Нет ответа'}
+function interest(m){return m.status==='Интерес'||m.status==='Пробный ролик'||m.status==='Оплата'}
+function isMin(d){return d.trained==='yes'&&(d.lego==='yes'||d.lego==='none')&&(d.college==='yes'||d.college==='off')}
+
+function metrics(a,b){
+ var inR=function(x){return x>=a&&x<=b};
+ var days=Object.keys(S.days).filter(inR).map(function(k){return S.days[k]});
+ var fb=S.football.filter(function(x){return inR(x.date)});
+ var lg=S.lego.filter(function(x){return inR(x.date)});
+ var ms=S.msgs.filter(function(x){return inR(x.date)});
+ var sent=ms.length,rep=ms.filter(replied).length;
+ return {minDays:days.filter(isMin).length,fbCount:fb.length,fun:avg(fb.map(function(x){return x.fun})),
+  energy:avg(days.map(function(x){return x.energy})),mood:avg(days.map(function(x){return x.mood})),sleep:avg(days.map(function(x){return x.sleep})),
+  legoN:lg.length,legoSum:lg.reduce(function(p,c){return p+(num(c.sum)||0)},0),sent:sent,rep:rep,rate:sent?rep/sent:null,
+  hot:ms.filter(interest).length,paid:ms.reduce(function(p,c){return p+(num(c.sum)||0)},0)};
+}
+function monthLego(){var p=todayISO().slice(0,7);return S.lego.filter(function(x){return (x.date||'').slice(0,7)===p}).reduce(function(p,c){return p+(num(c.sum)||0)},0)}
+
+function signals(){
+ var out=[],m=metrics(weekStart(todayISO()),addDays(weekStart(todayISO()),6)),sent=S.msgs.length,rep=S.msgs.filter(replied).length;
+ if(sent<20)out.push('Монтаж: мало данных для выводов, нужно 20+ сообщений (сейчас '+sent+')');
+ else if(rep/sent<0.1)out.push('Монтаж: ответов меньше 10%. Меняй одну вещь: адресатов, текст или канал (см. «Разбор»)');
+ else out.push('Монтаж: отклик нормальный. Повторяй то, что даёт лучший результат (см. «Разбор»)');
+ if(m.energy==null)out.push('Энергия: пока нет оценок за эту неделю');
+ else if(m.energy<=2)out.push('Энергия низкая: оставь только минимум и напиши брату');
+ else out.push('Энергия в норме');
+ var old=S.ideas.filter(function(i){return !i.dec&&i.date<=addDays(todayISO(),-2)}).length;
+ out.push(old?'Идеи: есть записи старше 2 дней без решения, пора решить (взять / отложить / отбросить)':'Идеи: нерешённых нет');
+ var b=S.last.backupWarn;
+ return out;
+}
+
+/* ---------- views ---------- */
+var tab='today',rec='football',curDay=todayISO(),wk=weekStart(todayISO());
+function seg(act,f,opts,cur){return '<div class="seg">'+opts.map(function(o){return '<button data-act="'+act+'" data-f="'+f+'" data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function bar(v,g){var p=g?Math.min(100,Math.round(v/g*100)):0;return '<div class="bar '+(g&&v>=g?'done':'')+'"><i style="width:'+p+'%"></i></div>'}
+function dayName(s){var d=parse(s);return WD[d.getDay()]+' '+ru(s)}
+
+function vToday(){
+ var d=S.days[curDay]||{},t=todayISO(),ws=weekStart(t),m=metrics(ws,addDays(ws,6)),g=S.goals,ml=monthLego();
+ var html='<h1>Система</h1>';
+ html+='<div class="card"><div class="row between"><button class="btn small" data-act="daynav" data-v="-1">‹</button><b>'+(curDay===t?'Сегодня, ':'')+dayName(curDay)+'</b><button class="btn small" data-act="daynav" data-v="1">›</button></div>';
+ if(curDay!==t)html+='<div style="margin-top:8px"><button class="btn small" data-act="daynav" data-v="0">К сегодняшнему дню</button></div>';
+ html+='<div class="lab">Тренировка / игра</div>'+seg('day','trained',[['yes','Да'],['no','Нет']],d.trained);
+ html+='<div class="lab">Заказы LEGO собраны</div>'+seg('day','lego',[['yes','Да'],['no','Нет'],['none','Не было']],d.lego);
+ html+='<div class="lab">Колледж</div>'+seg('day','college',[['yes','Да'],['no','Нет'],['off','Выходной']],d.college);
+ html+='<div class="lab">Энергия</div>'+seg('day','energy',[1,2,3,4,5].map(function(x){return [String(x),String(x)]}),d.energy==null?'':String(d.energy));
+ html+='<div class="lab">Настроение</div>'+seg('day','mood',[1,2,3,4,5].map(function(x){return [String(x),String(x)]}),d.mood==null?'':String(d.mood));
+ html+='<label>Сон, часов</label><input type="number" step="0.5" min="0" max="16" inputmode="decimal" data-in="day" data-k="sleep" value="'+esc(d.sleep==null?'':d.sleep)+'">';
+ html+='<label>Что было хорошего</label><textarea data-in="day" data-k="good">'+esc(d.good||'')+'</textarea>';
+ html+='<div style="margin-top:10px">'+(isMin(d)?'<span class="badge ok">Минимум выполнен ✔</span>':'<span class="badge">Минимум: тренировка + заказы + колледж</span>')+'</div></div>';
+ html+='<div class="card"><h2>Эта неделя ('+ru(ws)+'–'+ru(addDays(ws,6))+')</h2>';
+ html+='<div class="row between"><span>Дней с минимумом</span><b>'+m.minDays+' / '+g.minDays+'</b></div>'+bar(m.minDays,g.minDays);
+ html+='<div class="row between"><span>Занятий футболом</span><b>'+m.fbCount+' / '+g.football+'</b></div>'+bar(m.fbCount,g.football);
+ html+='<div class="row between"><span>Сообщений (монтаж)</span><b>'+m.sent+' / '+g.msgs+'</b></div>'+bar(m.sent,g.msgs);
+ html+='<div class="row between"><span>LEGO за месяц</span><b>'+money(ml)+' / '+money(g.legoMonth)+'</b></div>'+bar(ml,g.legoMonth)+'</div>';
+ html+='<div class="card"><h2>Сигналы</h2>'+signals().map(function(s){return '<div class="sig">'+esc(s)+'</div>'}).join('')+'</div>';
+ html+='<div class="card"><h2>Контрольные точки</h2>'+S.cps.map(function(c){var n=daysLeft(c.d);return '<div class="kv"><span>'+esc(c.t)+'<br><span class="mute">'+ruY(c.d)+'</span></span><b>'+(n<0?'срок прошёл, реши':n===0?'сегодня':n+' дн.')+'</b></div>'}).join('')+'</div>';
+ return html;
+}
+
+function sorted(a){return a.slice().sort(function(x,y){return (y.date||'').localeCompare(x.date||'')||String(y.id).localeCompare(String(x.id))})}
+function vRec(){
+ var html='<h1>Записи</h1><div class="seg"><button data-act="rec" data-v="football" class="'+(rec==='football'?'on':'')+'">Футбол</button><button data-act="rec" data-v="lego" class="'+(rec==='lego'?'on':'')+'">LEGO</button><button data-act="rec" data-v="msgs" class="'+(rec==='msgs'?'on':'')+'">Сообщения</button></div>';
+ html+='<button class="btn primary" style="width:100%;margin:6px 0 12px" data-act="add" data-v="'+rec+'">+ Добавить</button><div class="card">';
+ var list=sorted(S[rec]);
+ if(!list.length)html+='<div class="mute">Пока пусто</div>';
+ list.forEach(function(x){
+  var line='';
+  if(rec==='football')line='<b>'+ruY(x.date)+'</b> · '+esc(x.type)+(x.min?' · '+esc(x.min)+' мин':'')+(x.fun?' · кайф '+esc(x.fun):'')+(x.note?'<br><span class="mute">'+esc(x.note)+'</span>':'');
+  if(rec==='lego')line='<b>'+ruY(x.date)+'</b> · '+esc(x.item||'—')+' · '+esc(x.platform||'')+' · <b>'+money(x.sum)+'</b>'+(x.note?'<br><span class="mute">'+esc(x.note)+'</span>':'');
+  if(rec==='msgs')line='<b>'+ruY(x.date)+'</b> · '+esc(x.to||'—')+'<span class="pill">'+esc(x.ver)+'</span><span class="pill">'+esc(x.status)+'</span><br><span class="mute">'+esc(x.kind)+' · '+esc(x.channel)+(x.sum?' · '+money(x.sum):'')+(x.note?' · '+esc(x.note):'')+(x.next?'<br>Дальше: '+esc(x.next):'')+'</span>';
+  html+='<div class="item" data-act="edit" data-v="'+rec+'" data-id="'+x.id+'">'+line+'</div>';
+ });
+ return html+'</div>';
+}
+
+function statTable(title,key,items){
+ var tot=S.msgs.length,trep=S.msgs.filter(replied).length,base=tot?trep/tot:0;
+ var h='<div class="card"><h2>'+title+'</h2><table><tr><th></th><th class="n">Отпр.</th><th class="n">Отв.</th><th class="n">%</th><th class="n">Интерес+</th><th class="n">Оплат</th></tr>';
+ items.forEach(function(it){
+  var l=S.msgs.filter(function(m){return m[key]===it}),r=l.filter(replied).length,rate=l.length?r/l.length:null;
+  var v=l.length<15?'мало данных':(rate>base?'лучше среднего':'не лучше среднего');
+  h+='<tr><td><b>'+esc(it)+'</b><br><span class="mute">'+v+'</span></td><td class="n">'+l.length+'</td><td class="n">'+r+'</td><td class="n">'+pct(rate)+'</td><td class="n">'+l.filter(interest).length+'</td><td class="n">'+l.filter(function(m){return m.status==='Оплата'}).length+'</td></tr>';
+ });
+ return h+'</table></div>';
+}
+function vAnalysis(){
+ var tot=S.msgs.length,rep=S.msgs.filter(replied).length;
+ var h='<h1>Разбор сообщений</h1><div class="card"><div class="kv"><span>Всего отправлено</span><b>'+tot+'</b></div><div class="kv"><span>Ответов</span><b>'+rep+'</b></div><div class="kv"><span>% ответов</span><b>'+pct(tot?rep/tot:null)+'</b></div><div class="mute" style="margin-top:8px">Выводы делай, когда на вариант отправлено 15+ сообщений. Меняй за раз одну вещь: текст ИЛИ адресата ИЛИ канал.</div></div>';
+ h+=statTable('По версии текста','ver',VERS)+statTable('По типу адресата','kind',KINDS)+statTable('По каналу','channel',CHANS);
+ h+='<div class="card"><h2>Тексты сообщений</h2>';
+ VERS.forEach(function(v){h+='<label>Версия '+v+'</label><textarea data-in="tpl" data-k="'+v+'" placeholder="Текст версии '+v+'">'+esc(S.templates[v]||'')+'</textarea><button class="btn small" style="margin-top:6px" data-act="copy" data-v="'+v+'">Скопировать</button>'});
+ return h+'</div>';
+}
+
+function vWeek(){
+ var a=wk,b=addDays(a,6),m=metrics(a,b),r=S.reviews[a]||{};
+ var h='<h1>Неделя</h1><div class="card"><div class="row between"><button class="btn small" data-act="wknav" data-v="-1">‹</button><b>'+ru(a)+' – '+ru(b)+'</b><button class="btn small" data-act="wknav" data-v="1">›</button></div>';
+ var rows=[['Дней с минимумом (из 7)',m.minDays],['Занятий футболом',m.fbCount],['Кайф от футбола (ср. 1-5)',f1(m.fun)],['Энергия (ср. 1-5)',f1(m.energy)],['Настроение (ср. 1-5)',f1(m.mood)],['Сон (ср., ч)',f1(m.sleep)],['LEGO: заказов',m.legoN],['LEGO: выручка',money(m.legoSum)],['Монтаж: сообщений',m.sent],['Монтаж: ответов',m.rep],['Монтаж: % ответов',pct(m.rate)],['Монтаж: интерес / пробный / оплата',m.hot],['Монтаж: оплачено',money(m.paid)]];
+ rows.forEach(function(x){h+='<div class="kv"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'});
+ h+='</div><div class="card"><h2>Обзор недели</h2><label>Италия: час сделан?</label><select data-in="review" data-k="italy"><option value=""></option><option'+(r.italy==='Да'?' selected':'')+'>Да</option><option'+(r.italy==='Нет'?' selected':'')+'>Нет</option></select>';
+ [['worked','Что сработало'],['failed','Что не сработало'],['blocked','Что мешало'],['change','ОДНО изменение на следующую неделю']].forEach(function(f){h+='<label>'+f[1]+'</label><textarea data-in="review" data-k="'+f[0]+'">'+esc(r[f[0]]||'')+'</textarea>'});
+ return h+'</div>';
+}
+
+function vMore(){
+ var done=S.italy.filter(function(i){return i.s==='Готово'}).length;
+ var h='<h1>Ещё</h1><div class="card"><h2>Италия: '+done+' из '+S.italy.length+'</h2>'+bar(done,S.italy.length);
+ S.italy.forEach(function(i,k){h+='<div class="item"><div>'+esc(i.t)+'</div><select data-in="italyst" data-k="'+k+'" style="margin-top:6px">'+ITST.map(function(o){return '<option'+(i.s===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><input data-in="italy" data-k="'+k+'" placeholder="Что выяснил / ссылка" value="'+esc(i.n||'')+'" style="margin-top:6px"></div>'});
+ h+='</div><div class="card"><h2>Идеи (записываю, но не начинаю)</h2><button class="btn primary" style="width:100%" data-act="add" data-v="ideas">+ Записать идею</button>';
+ sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+' · решать с '+ruY(addDays(i.date,2))+'</div><select data-in="ideadec" data-k="'+k+'" style="margin-top:6px"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:6px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
+ h+='</div><div class="card"><h2>Цели</h2>';
+ [['minDays','Дней с минимумом в неделю'],['football','Занятий футболом в неделю'],['msgs','Сообщений в неделю'],['legoMonth','LEGO: выручка за месяц, ₽']].forEach(function(g){h+='<label>'+g[1]+'</label><input type="number" inputmode="numeric" data-in="goal" data-k="'+g[0]+'" value="'+S.goals[g[0]]+'">'});
+ h+='<h2 style="margin-top:16px">Контрольные даты</h2>';
+ S.cps.forEach(function(c,k){h+='<label>'+esc(c.t)+'</label><input type="date" data-in="cp" data-k="'+k+'" value="'+c.d+'">'});
+ var back=S.lastBackup?'Последняя копия: '+ruY(S.lastBackup):'Копию ещё не делал';
+ h+='</div><div class="card"><h2>Данные</h2><p class="mute">Все записи хранятся только в этом браузере на этом телефоне. Если очистить данные браузера или сменить телефон, они пропадут. Раз в неделю делай копию.</p><p class="mute">'+back+'</p><div class="row"><button class="btn primary" data-act="export">Скачать копию</button><button class="btn" data-act="copyall">Скопировать текстом</button></div><label>Восстановить из файла</label><input type="file" accept=".json,application/json" id="imp"><label>Или вставь текст копии</label><textarea id="impText"></textarea><button class="btn" style="margin-top:6px" data-act="importtext">Восстановить из текста</button></div>';
+ return h;
+}
+var views={today:vToday,rec:vRec,ana:vAnalysis,week:vWeek,more:vMore};
+var TABS=[['today','☀','Сегодня'],['rec','✎','Записи'],['ana','%','Разбор'],['week','▦','Неделя'],['more','⋯','Ещё']];
+function render(){
+ $('#app').innerHTML=views[tab]();
+ $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
+ var f=$('#imp');if(f)f.addEventListener('change',function(){var r=new FileReader();r.onload=function(){doImport(String(r.result))};if(f.files[0])r.readAsText(f.files[0])});
+}
+
+/* ---------- forms ---------- */
+function fieldHTML(f,v){
+ var h='<label>'+f.l+'</label>';
+ if(f.t==='select')return h+'<select name="'+f.k+'">'+(f.blank?'<option value=""></option>':'')+f.o.map(function(o){return '<option'+(String(v)===String(o)?' selected':'')+'>'+o+'</option>'}).join('')+'</select>';
+ if(f.t==='textarea')return h+'<textarea name="'+f.k+'">'+esc(v||'')+'</textarea>';
+ return h+'<input name="'+f.k+'" type="'+(f.t||'text')+'"'+(f.t==='number'?' inputmode="decimal" step="any"':'')+' value="'+esc(v==null?'':v)+'">';
+}
+function openForm(title,fields,vals,onSave,onDel){
+ var m=document.createElement('div');m.className='modal';
+ m.innerHTML='<div class="sheet"><h3>'+title+'</h3>'+fields.map(function(f){return fieldHTML(f,vals[f.k])}).join('')+'<div class="row" style="margin-top:16px"><button class="btn primary" data-m="save">Сохранить</button><button class="btn" data-m="cancel">Отмена</button>'+(onDel?'<button class="btn danger" data-m="del">Удалить</button>':'')+'</div></div>';
+ document.body.appendChild(m);
+ m.addEventListener('click',function(e){
+  var a=e.target.dataset&&e.target.dataset.m;
+  if(e.target===m||a==='cancel'){m.remove();return}
+  if(a==='del'){if(confirm('Удалить запись?')){onDel();m.remove();save();render()}return}
+  if(a==='save'){var o={};fields.forEach(function(f){o[f.k]=m.querySelector('[name="'+f.k+'"]').value.trim()});
+   if(fields.some(function(f){return f.req&&!o[f.k]})){toast('Заполни: '+fields.filter(function(f){return f.req&&!o[f.k]}).map(function(f){return f.l}).join(', '));return}
+   onSave(o);m.remove();save();render()}
+ });
+}
+function F(k,l,t,o,extra){var x={k:k,l:l,t:t||'text',o:o};if(extra)for(var i in extra)x[i]=extra[i];return x}
+var FORMS={
+ football:{title:'Футбол',fields:[F('date','Дата','date',null,{req:1}),F('type','Тип','select',FT),F('min','Минут','number'),F('fun','Кайф от процесса 1-5','select',['1','2','3','4','5'],{blank:1}),F('body','Тело / самочувствие 1-5','select',['1','2','3','4','5'],{blank:1}),F('note','Заметка','textarea')]},
+ lego:{title:'Продажа LEGO',fields:[F('date','Дата','date',null,{req:1}),F('item','Что продано / заказ'),F('platform','Площадка','select',PLAT),F('sum','Сумма, ₽','number'),F('note','Заметка','textarea')]},
+ msgs:{title:'Сообщение (монтаж)',fields:[F('date','Дата отправки','date',null,{req:1}),F('to','Кому (имя / ссылка)'),F('kind','Тип адресата','select',KINDS),F('channel','Канал','select',CHANS),F('ver','Версия текста','select',VERS),F('status','Ответ','select',ST),F('sum','Сумма, ₽ (если оплата)','number'),F('note','Что ответили / что понял','textarea'),F('next','Следующий шаг')]},
+ ideas:{title:'Идея',fields:[F('date','Дата','date',null,{req:1}),F('text','Идея','textarea',null,{req:1})]}
+};
+function defaults(kind){
+ var d={date:todayISO()},l=S.last[kind]||{};
+ if(kind==='football')return Object.assign(d,{type:l.type||'Тренировка'});
+ if(kind==='lego')return Object.assign(d,{platform:l.platform||'Avito'});
+ if(kind==='msgs')return Object.assign(d,{kind:l.kind||'Блогер',channel:l.channel||'VK',ver:l.ver||'A',status:'Нет ответа'});
+ return d;
+}
+function addRec(kind){
+ var fm=FORMS[kind];
+ openForm(fm.title,fm.fields,defaults(kind),function(o){o.id=uid();S[kind].push(o);S.last[kind]=o;if(kind==='ideas')o.dec=''});
+}
+function editRec(kind,id){
+ var fm=FORMS[kind],it=S[kind].filter(function(x){return String(x.id)===String(id)})[0];if(!it)return;
+ openForm(fm.title,fm.fields,it,function(o){for(var k in o)it[k]=o[k]},function(){S[kind]=S[kind].filter(function(x){return x!==it})});
+}
+
+/* ---------- data ---------- */
+function doImport(txt){try{var o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.days)throw 0;if(!confirm('Заменить текущие данные копией?'))return;var d=DEF();for(var k in o)d[k]=o[k];S=d;save();render();toast('Данные восстановлены')}catch(e){toast('Это не похоже на копию из приложения')}}
+function exportData(){
+ var txt=JSON.stringify(S,null,1);S.lastBackup=todayISO();save();
+ var blob=new Blob([txt],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='sistema-kopiya-'+todayISO()+'.json';document.body.appendChild(a);a.click();a.remove();render();
+}
+function copyText(txt,msg){
+ function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Не удалось скопировать')}t.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb);else fb();
+}
+var tt;function toast(m){var e=document.querySelector('.toast');if(e)e.remove();e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);clearTimeout(tt);tt=setTimeout(function(){e.remove()},2200)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,v=b.dataset.v;
+ if(a==='tab'){tab=v;render();window.scrollTo(0,0)}
+ else if(a==='rec'){rec=v;render()}
+ else if(a==='add')addRec(v);
+ else if(a==='edit')editRec(v,b.dataset.id);
+ else if(a==='day'){var d=S.days[curDay]||(S.days[curDay]={}),f=b.dataset.f;d[f]=(d[f]===v&&(f==='energy'||f==='mood'))?'':v;save();render()}
+ else if(a==='daynav'){curDay=v==='0'?todayISO():addDays(curDay,Number(v));render()}
+ else if(a==='wknav'){wk=addDays(wk,7*Number(v));render()}
+ else if(a==='copy')copyText(S.templates[v]||'','Текст скопирован');
+ else if(a==='export')exportData();
+ else if(a==='copyall'){S.lastBackup=todayISO();save();copyText(JSON.stringify(S),'Копия скопирована текстом');render()}
+ else if(a==='importtext')doImport($('#impText').value);
+ else if(a==='delidea'){if(confirm('Удалить идею?')){S.ideas.splice(Number(v),1);save();render()}}
+});
+function onField(e){
+ var t=e.target,w=t.dataset&&t.dataset.in;if(!w)return;var k=t.dataset.k;
+ if(w==='day'){var d=S.days[curDay]||(S.days[curDay]={});d[k]=t.value}
+ else if(w==='goal')S.goals[k]=Number(t.value)||0;
+ else if(w==='tpl')S.templates[k]=t.value;
+ else if(w==='review'){var r=S.reviews[wk]||(S.reviews[wk]={});r[k]=t.value}
+ else if(w==='cp'){if(t.value)S.cps[+k].d=t.value}
+ else if(w==='italy')S.italy[+k].n=t.value;
+ else if(w==='italyst'){S.italy[+k].s=t.value;save();render();return}
+ else if(w==='ideadec'){S.ideas[+k].dec=t.value}
+ save();
+}
+document.addEventListener('input',onField);document.addEventListener('change',onField);
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(function(){});
+try{var mf={name:'Система',short_name:'Система',start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffffff',theme_color:'#1f3864',icons:[{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:'180x180',type:'image/png'}]};
+ var ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(ml)}catch(e){}
+render();
+window.__S=function(){return S};
+})();
+</script>
+</body>
+</html>
