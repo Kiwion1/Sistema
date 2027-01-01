@@ -429,13 +429,13 @@ function parse(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2
 function todayISO(){return iso(new Date())}
 function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
 function weekStart(s){var d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
-function ru(s){var d=parse(s);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
-function ruY(s){return ru(s)+'.'+parse(s).getFullYear()}
+function ru(s){var d=parse(s);return uiLang==='en'?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):pad(d.getDate())+'.'+pad(d.getMonth()+1)}
+function ruY(s){var d=parse(s);return uiLang==='en'?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):ru(s)+'.'+d.getFullYear()}
 function daysLeft(s){return Math.round((parse(s)-parse(todayISO()))/864e5)}
 function num(v){return v===''||v==null||isNaN(v)?null:Number(v)}
 function avg(a){var v=a.map(num).filter(function(x){return x!==null});return v.length?v.reduce(function(p,c){return p+c},0)/v.length:null}
-function f1(v){return v==null?'—':(Math.round(v*10)/10).toString().replace('.',',')}
-function money(v){return Math.round(v||0).toLocaleString('ru-RU')+' ₽'}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toString().replace('.',uiLang==='en'?'.':',')}
+function money(v){return Math.round(v||0).toLocaleString(uiLang==='en'?'en-US':'ru-RU')+' ₽'}
 function pct(v){return v==null?'—':Math.round(v*100)+'%'}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function replied(m){return !!m.status&&m.status!=='Нет ответа'}
@@ -474,7 +474,7 @@ function signals(){
 var tab='today',rec='football',curDay=todayISO(),wk=weekStart(todayISO());
 function seg(act,f,opts,cur){return '<div class="seg">'+opts.map(function(o){return '<button data-act="'+act+'" data-f="'+f+'" data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
 function bar(v,g){var p=g?Math.min(100,Math.round(v/g*100)):0;return '<div class="bar '+(g&&v>=g?'done':'')+'"><i style="width:'+p+'%"></i></div>'}
-function dayName(s){var d=parse(s);return WD[d.getDay()]+' '+ru(s)}
+function dayName(s){var d=parse(s),days=uiLang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:WD;return days[d.getDay()]+' '+ru(s)}
 
 function vToday(){
  var d=S.days[curDay]||{},t=todayISO(),ws=weekStart(t),m=metrics(ws,addDays(ws,6)),g=S.goals,ml=monthLego();
@@ -563,6 +563,7 @@ var TABS=[['today','☀','Сегодня'],['rec','✎','Записи'],['ana','
 function render(){
  document.documentElement.lang=uiLang;
  document.title=uiLang==='en'?'Sistema':'Система';
+ var appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=uiLang==='en'?'Sistema':'Система';
  $('#app').innerHTML=views[tab]();
  $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
  localize($('#app'));localize($('#nav'));
@@ -827,7 +828,7 @@ if(!S.financeFinanceImportV1){
 var activeMonth=todayISO().slice(0,7);
 var activeFinanceCircle='Расход';
 function monthShift(key,n){var p=key.split('-').map(Number),d=new Date(p[0],p[1]-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
-function monthLabel(key){var p=key.split('-').map(Number);return new Date(p[0],p[1]-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
+function monthLabel(key){var p=key.split('-').map(Number);return new Date(p[0],p[1]-1,1).toLocaleDateString(uiLang==='en'?'en-US':'ru-RU',{month:'long',year:'numeric'})}
 function monthTx(key){return S.finance.transactions.filter(function(x){return (x.date||'').slice(0,7)===key})}
 function txAmount(t){return Math.max(0,Number(t.amount)||0)}
 function monthTotals(key){var a=monthTx(key),income=a.filter(function(x){return x.type==='Доход'}).reduce(function(s,x){return s+txAmount(x)},0),expense=a.filter(function(x){return x.type==='Расход'}).reduce(function(s,x){return s+txAmount(x)},0);return {income:income,expense:expense,balance:income-expense}}
