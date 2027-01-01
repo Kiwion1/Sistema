@@ -191,6 +191,15 @@ input,select,textarea{background:var(--field);border:1px solid var(--line);borde
 }
 @media(prefers-reduced-motion:reduce){#app,.modal,.sheet{animation:none!important}}
 
+
+/* iPhone bottom navigation: fixed item widths and non-wrapping labels */
+.nav{display:flex;align-items:stretch;gap:5px;padding:6px;box-sizing:border-box;width:min(calc(100% - 16px),720px);}
+.nav button{flex:1 1 0;min-width:0;max-width:none;min-height:66px;padding:7px 1px 6px;gap:5px;line-height:1.15;white-space:nowrap;overflow:hidden;}
+.nav button svg{display:block;flex:0 0 22px;width:22px;height:22px;}
+.nav button span{display:block;max-width:100%;font-size:clamp(8px,2.25vw,10px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip;}
+@media(max-width:390px){.nav{gap:2px;padding:5px}.nav button{padding-left:0;padding-right:0;gap:4px}.nav button span{font-size:8px;letter-spacing:-.02em}}
+@media(max-width:340px){.nav{width:calc(100% - 10px);gap:1px;padding:4px}.nav button svg{width:20px;height:20px;flex-basis:20px}.nav button span{font-size:7.5px}}
+
 </style>
 </head>
 <body>
@@ -642,6 +651,7 @@ function ensureMovePlans(){
 function ensureMetricCatalog(){
  if(!S.metricExtra||typeof S.metricExtra!=='object')S.metricExtra={};
  if(!Array.isArray(S.metricCatalog))S.metricCatalog=[];
+ if(!Array.isArray(S.metricHidden))S.metricHidden=[];
  Object.keys(S.metricExtra).forEach(function(w){var vals=S.metricExtra[w];if(vals&&typeof vals==='object')Object.keys(vals).forEach(function(k){if(S.metricCatalog.indexOf(k)<0)S.metricCatalog.push(k)})});
 }
 ensureMovePlans();
@@ -722,8 +732,9 @@ function weeklyMetricGroups(a,b){
   ]}
  ];
 }
-function metricRow(label,value,unit){
- return '<div class="metric-row"><span>'+esc(label)+'</span><b>'+esc(value)+(unit?' <small class="mute" style="font-weight:500">'+esc(unit)+'</small>':'')+'</b></div>';
+function metricRow(label,value,unit,id){
+ if((S.metricHidden||[]).indexOf(id)>=0)return '';
+ return '<div class="metric-row"><span>'+esc(label)+'</span><b>'+esc(value)+(unit?' <small class="mute" style="font-weight:500">'+esc(unit)+'</small>':'')+'</b><button class="btn small danger metric-remove" data-act="metric-hide" data-v="'+esc(id)+'" aria-label="Скрыть метрику '+esc(label)+'">×</button></div>';
 }
 
 function monthMetricTable(month){
@@ -737,11 +748,11 @@ function monthMetricTable(month){
 function vMetricsAll(){
  var a=wk,b=addDays(a,6),groups=weeklyMetricGroups(a,b),r=S.reviews[a]||{},extra=S.metricExtra[a]||(S.metricExtra[a]={});var financeWeek=(S.finance&&Array.isArray(S.finance.transactions)?S.finance.transactions:[]).filter(function(x){return (x.date||'')>=a&&(x.date||'')<=b});var weekIncome=financeWeek.filter(function(x){return x.type==='Доход'}).reduce(function(s,x){return s+txAmount(x)},0);var weekExpense=financeWeek.filter(function(x){return x.type==='Расход'}).reduce(function(s,x){return s+txAmount(x)},0);
  var h='<h1>Метрика</h1><div class="card"><div class="row between"><button class="btn small" data-act="wknav" data-v="-1">‹</button><b>'+ru(a)+' – '+ru(b)+'</b><button class="btn small" data-act="wknav" data-v="1">›</button></div><div class="metric-grid" style="margin-top:14px"><div class="metric-tile"><div class="mute">Доходы за неделю</div><div class="metric-value">'+money(weekIncome)+'</div></div><div class="metric-tile"><div class="mute">Баланс недели</div><div class="metric-value">'+money(weekIncome-weekExpense)+'</div></div><div class="metric-tile"><div class="mute">Средний сон</div><div class="metric-value">'+groups[0].rows[0][1]+'<small class="mute"> ч</small></div></div><div class="metric-tile"><div class="mute">Энергия</div><div class="metric-value">'+groups[0].rows[1][1]+'<small class="mute"> / 5</small></div></div></div></div>';
- groups.forEach(function(g){h+='<div class="card metric-section"><div class="metric-section-title">'+esc(g.title)+'</div>'+g.rows.map(function(x){return metricRow(x[0],x[1],x[2])}).join('')+'</div>'});
+ groups.forEach(function(g){var rows=g.rows.map(function(x){var id=g.title+'::'+x[0];return metricRow(x[0],x[1],x[2],id)}).join('');if(rows)h+='<div class="card metric-section"><div class="metric-section-title">'+esc(g.title)+'</div>'+rows+'</div>'});
  h+='<div class="card"><div class="row between"><h2 style="margin:0">Мои метрики</h2><button class="btn small" data-act="metric-add-custom">＋ Добавить</button></div><p class="mute">Пользовательские показатели. Значения сохраняются отдельно для каждой недели.</p>';
  if(S.metricCatalog.length)h+=S.metricCatalog.map(function(k){return '<div class="metric-custom"><div class="row between"><b>'+esc(k)+'</b><button class="btn small danger" data-act="metric-delete" data-v="'+esc(k)+'">Удалить</button></div><input type="number" step="any" inputmode="decimal" data-in="metric-extra" data-k="'+esc(k)+'" value="'+esc(extra[k]||'')+'" placeholder="Значение за эту неделю"></div>'}).join('');
  else h+='<p class="mute">Пока нет пользовательских метрик.</p>';
- h+='<div class="metric-footnote">Доходы и расходы берутся из раздела «Финансы». Выручка LEGO и оплаты клиентов показаны отдельно из журналов, чтобы не складывать повторно одну и ту же сумму.</div></div>';
+ var hidden=(S.metricHidden||[]);if(hidden.length)h+='<div class="metric-hidden"><div class="row between"><b>Скрытые показатели</b><span class="mute">'+hidden.length+'</span></div>'+hidden.map(function(id){var p=id.split('::');return '<div class="row between metric-hidden-row"><span>'+esc(p.length>1?p[1]:id)+' <small class="mute">'+esc(p.length>1?p[0]:'')+'</small></span><button class="btn small" data-act="metric-restore" data-v="'+esc(id)+'">Вернуть</button></div>'}).join('')+'</div>';h+='<div class="metric-footnote">Доходы и расходы берутся из раздела «Финансы». Выручка LEGO и оплаты клиентов показаны отдельно из журналов, чтобы не складывать повторно одну и ту же сумму.</div></div>';
  h+='<div class="card"><h2>Обзор недели</h2>'+[['worked','Что сработало'],['failed','Что не сработало'],['blocked','Что мешало'],['change','Одно изменение на следующую неделю']].map(function(x){return '<label>'+x[1]+'</label><textarea data-in="review" data-k="'+x[0]+'">'+esc(r[x[0]]||'')+'</textarea>'}).join('')+'</div>';
  h+='<div class="card"><h2>Средние значения за месяц</h2>'+monthAverageTable(wk.slice(0,7))+'</div>';
  return h;
@@ -754,7 +765,9 @@ document.addEventListener('click',function(e){
  else if(a==='move-step-add'){var p=S.moves.plans.find(function(x){return x.id===b.dataset.id});if(p)moveStepForm(p,null)}
  else if(a==='move-step-edit'){var p=S.moves.plans.find(function(x){return x.id===b.dataset.id});if(p){var s=p.steps.find(function(x){return x.id===b.dataset.step});if(s)moveStepForm(p,s)}}
  else if(a==='metric-add-custom')openForm('Новая метрика',[F('name','Название показателя','text',null,{req:1})],{},function(o){if(S.metricCatalog.indexOf(o.name)>=0){toast('Такая метрика уже существует');return}S.metricCatalog.push(o.name);var vals=S.metricExtra[wk]||(S.metricExtra[wk]={});vals[o.name]=''});
- else if(a==='metric-delete'){if(confirm('Удалить эту метрику и её значения за все недели?')){S.metricCatalog=S.metricCatalog.filter(function(x){return x!==v});Object.keys(S.metricExtra).forEach(function(k){if(S.metricExtra[k])delete S.metricExtra[k][v]});save();render()}}
+ else if(a==='metric-delete'){if(confirm('Удалить эту пользовательскую метрику и её значения за все недели?')){S.metricCatalog=S.metricCatalog.filter(function(x){return x!==v});Object.keys(S.metricExtra).forEach(function(k){if(S.metricExtra[k])delete S.metricExtra[k][v]});save();render()}}
+ else if(a==='metric-hide'){S.metricHidden=S.metricHidden||[];if(S.metricHidden.indexOf(v)<0)S.metricHidden.push(v);save();render()}
+ else if(a==='metric-restore'){S.metricHidden=(S.metricHidden||[]).filter(function(x){return x!==v});save();render()}
 });
 document.addEventListener('change',function(e){
  var t=e.target;
