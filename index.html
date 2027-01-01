@@ -596,7 +596,7 @@ var EN_TEXT={"Система":"Sistema","Не удалось сохранить:
 function tr(s){
  var v=String(s);if(uiLang!=='en')return v;
  if(Object.prototype.hasOwnProperty.call(EN_TEXT,v))return EN_TEXT[v];
- var prefixes=[['Сегодня, ','Today, '],['Текст версии ','Message version '],['Шаблон ','Template '],['Последняя копия: ','Last backup: '],['Готово: ','Completed: '],['Заполни: ','Please complete: '],[' · до ',' · due '],[' · решать с ',' · decide by ']];
+ var prefixes=[['Сегодня, ','Today, '],['Текст версии ','Message version '],['Шаблон ','Template '],['Последняя копия: ','Last backup: '],['Готово: ','Completed: '],['Заполни: ','Please complete: '],['К предыдущему месяцу: ','Vs. last month: '],['По ','Based on '],['Выполнено ','Completed '],['Монтаж: мало данных для выводов, нужно 20+ сообщений (сейчас ','Editing: not enough data yet. You need at least 20 messages (currently ']];
  for(var i=0;i<prefixes.length;i++)if(v.indexOf(prefixes[i][0])===0)return prefixes[i][1]+v.slice(prefixes[i][0].length);
  var out=v,keys=Object.keys(EN_TEXT).filter(function(k){return k.length>=3&&k.trim()===k}).sort(function(x,y){return y.length-x.length});
  keys.forEach(function(k){var pos=0,word=/[A-Za-zА-Яа-яЁё0-9]/;while((pos=out.indexOf(k,pos))!==-1){var before=pos?out.charAt(pos-1):'',after=out.charAt(pos+k.length),left=/^[A-Za-zА-Яа-яЁё0-9]/.test(k),right=/[A-Za-zА-Яа-яЁё0-9]$/.test(k);if((!left||!word.test(before))&&(!right||!word.test(after))){out=out.slice(0,pos)+EN_TEXT[k]+out.slice(pos+k.length);pos+=EN_TEXT[k].length}else pos+=k.length}});
@@ -878,7 +878,7 @@ function vGoals(){var h='<h1>Цели</h1><div class="card"><div class="row betw
 function vProfile(){
  var h='<h1>Профиль</h1>';h+='<div class="card"><h2>Язык интерфейса</h2><label>Language / Язык</label><select data-in="ui-language"><option value="ru"'+(uiLang==='ru'?' selected':'')+'>Русский</option><option value="en"'+(uiLang==='en'?' selected':'')+'>English</option></select><p class="mute">Язык сохраняется на этом устройстве.</p></div>';
  h+='<div class="card fold-card"><div class="row between"><h2>Идеи</h2><button class="btn small" data-act="add" data-v="ideas">＋ Записать</button></div><details class="glass-fold"><summary><span class="fold-label">Все идеи</span><span class="fold-count">'+S.ideas.length+'</span></summary>';
- sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
+ sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b data-user-content>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
  h+='</details></div>';
  var templateKeys=Object.keys(S.templates||{});
  h+='<div class="card template-library"><div class="row between"><h2 style="margin:0">Шаблоны для монтажа</h2><button class="btn small" data-v2="template-add">＋ Добавить</button></div>';
