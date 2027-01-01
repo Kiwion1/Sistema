@@ -92,6 +92,48 @@ a{color:var(--acc)}
 @media(max-width:350px){.card{padding:14px}.card.fold-card{padding:8px 14px}#app{padding-left:12px;padding-right:12px}.nav button{font-size:9px}.seg button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+
+/* Sistema 2027 — monochrome glass interface */
+:root{color-scheme:dark;--bg:#080808;--card:rgba(28,28,30,.78);--ink:#f5f5f7;--mute:#98989f;--line:rgba(255,255,255,.11);--acc:#f5f5f7;--accInk:#111;--ok:#d8d8dc;--warn:#aaa;--bad:#fff;--soft:rgba(255,255,255,.075);--edge:rgba(255,255,255,.19);--field:rgba(255,255,255,.055);--shadow:0 18px 48px -22px #000,0 2px 8px #0008;--nav:rgba(26,26,28,.76);--sheet:#1b1b1e;--glow1:rgba(255,255,255,.055);--glow2:rgba(255,255,255,.025)}
+html,body{background:#080808;color:var(--ink)}
+body{background:radial-gradient(ellipse at 50% -18%,#252527 0%,transparent 55%),#080808}
+#app{max-width:760px;padding-top:calc(22px + env(safe-area-inset-top))}
+h1{font-size:clamp(32px,8vw,42px);letter-spacing:-.055em;font-weight:760}
+h2{font-size:17px;letter-spacing:-.025em}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 42%),rgba(28,28,30,.78);border:1px solid rgba(255,255,255,.105);border-top-color:rgba(255,255,255,.23);border-radius:26px;box-shadow:0 18px 48px -22px #000,inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%)}
+input,select,textarea{background:rgba(255,255,255,.055);color:#f5f5f7;border-color:rgba(255,255,255,.12)}
+.btn{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035));color:#f5f5f7;border-color:rgba(255,255,255,.14);box-shadow:0 4px 14px #0005,inset 0 1px 0 #ffffff20;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s}
+.btn.primary{background:#f5f5f7;color:#111;border-color:#fff;box-shadow:0 8px 22px #0008,inset 0 1px 0 #fff}
+.btn:active,.seg button:active,.nav button:active{transform:translateY(1px) scale(.965)}
+.seg{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
+.seg button.on{background:linear-gradient(145deg,#fff,#d7d7da);color:#111;border-color:#fff;box-shadow:0 5px 16px #0008}
+.bar{background:rgba(255,255,255,.1)}.bar i{background:linear-gradient(90deg,#777,#fff)}.bar.done i{background:#ddd}
+.badge,.pill{background:rgba(255,255,255,.09);color:#eee}.badge.ok{color:#fff;background:rgba(255,255,255,.13)}
+.nav{background:rgba(24,24,26,.76);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.25);box-shadow:0 18px 50px #000b,inset 0 1px 0 #ffffff20;-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);width:min(calc(100% - 18px),720px);border-radius:26px}
+.nav button{color:#929297;font-size:10px;gap:3px;min-height:53px}.nav button svg{width:21px;height:21px}.nav button.on{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 #ffffff18}
+.sheet{background:linear-gradient(145deg,#29292c,#171719);border-color:#ffffff20;box-shadow:0 -16px 55px #000b}
+a{color:#fff}
+.glass-caption{color:#929297}
+.glass-fold summary:after{border-color:#aaa}
+.fin-total{font-size:clamp(35px,10vw,49px);font-weight:760;letter-spacing:-.06em;line-height:1.05;font-variant-numeric:tabular-nums}
+.fin-positive{color:#e8e8e8}.fin-negative{color:#888}
+.fin-donut{width:168px;height:168px;border-radius:50%;margin:12px auto;position:relative;box-shadow:0 10px 35px #0008,inset 0 1px 3px #ffffff22}
+.fin-donut:after{content:"";position:absolute;inset:27px;border-radius:50%;background:#1b1b1e;border:1px solid #ffffff12;box-shadow:inset 0 2px 10px #0008}
+.fin-legend{display:grid;grid-template-columns:1fr auto auto;gap:9px 12px;align-items:center;font-size:13px}
+.fin-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ddd;margin-right:8px}
+.fin-chart{display:flex;align-items:end;gap:8px;height:130px;padding:12px 2px 0;border-bottom:1px solid var(--line)}
+.fin-month{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;height:100%;min-width:0}
+.fin-bars{height:92px;width:100%;display:flex;align-items:end;justify-content:center;gap:3px}
+.fin-bar{width:35%;max-width:17px;border-radius:5px 5px 2px 2px;background:#eee;min-height:2px;box-shadow:0 2px 9px #0008}
+.fin-bar.out{background:#666}
+.fin-month small{font-size:10px;color:var(--mute)}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric-tile{padding:13px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}
+.metric-value{font-size:25px;font-weight:720;letter-spacing:-.04em}
+.hero-card{padding:22px}
+.section-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:650}
+@media(prefers-reduced-motion:no-preference){.card{animation:glassIn .42s cubic-bezier(.2,.8,.2,1) both}.card:nth-of-type(2){animation-delay:.035s}.card:nth-of-type(3){animation-delay:.07s}@keyframes glassIn{from{opacity:.7;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}}
+
 </style>
 </head>
 <body>
@@ -462,6 +504,65 @@ function glassEnhance(){
 }
 var renderBeforeGlass=render;
 render=function(){renderBeforeGlass();var nav=$('#nav');nav.innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t[0]+'" aria-current="'+(tab===t[0]?'page':'false')+'" class="'+(tab===t[0]?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+navPaths[t[0]]+'</svg><span>'+esc(t[2])+'</span></button>'}).join('');glassEnhance()};
+
+
+/* ---------- Sistema 2027: new personal OS sections ---------- */
+function ensure2027(){
+ if(!S.finance||typeof S.finance!=='object')S.finance={initialCapital:0,transactions:[]};
+ if(!Array.isArray(S.finance.transactions))S.finance.transactions=[];
+ if(!S.moves)S.moves={country:'',city:'',monthlyIncome:'',method:'',date:'',notes:'',steps:[]};
+ if(!Array.isArray(S.moves.steps))S.moves.steps=[];
+ if(!S.goals2027)S.goals2027=[];
+ if(!S.yearReview)S.yearReview={done:'',notDone:'',mistakes:'',lessons:'',fix:'',introduce:'',goals:['','','']};
+ if(!S.metricExtra)S.metricExtra={};
+}
+ensure2027();
+var activeMonth=todayISO().slice(0,7);
+function monthShift(key,n){var p=key.split('-').map(Number),d=new Date(p[0],p[1]-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function monthLabel(key){var p=key.split('-').map(Number);return new Date(p[0],p[1]-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
+function monthTx(key){return S.finance.transactions.filter(function(x){return (x.date||'').slice(0,7)===key})}
+function txAmount(t){return Math.max(0,Number(t.amount)||0)}
+function monthTotals(key){var a=monthTx(key),income=a.filter(function(x){return x.type==='income'}).reduce(function(s,x){return s+txAmount(x)},0),expense=a.filter(function(x){return x.type==='expense'}).reduce(function(s,x){return s+txAmount(x)},0);return {income:income,expense:expense,balance:income-expense}}
+function rub(v){return (Math.round(v*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽'}
+function pctChange(a,b){if(!b)return a?null:0;return (a-b)/Math.abs(b)*100}
+function finAdd(){openForm('Новая операция',[F('type','Тип','select',['expense','income']),F('amount','Сумма, ₽','number',null,{req:1}),F('category','Категория'),F('place','Куда потратил / откуда доход','text'),F('date','Дата','date',null,{req:1}),F('note','Заметка','textarea')],{type:'expense',date:todayISO(),category:'Другое'},function(o){o.id=uid();o.amount=Math.abs(Number(o.amount)||0);S.finance.transactions.push(o);save()})}
+function editTx(id){var t=S.finance.transactions.find(function(x){return x.id===id});if(!t)return;openForm('Изменить операцию',[F('type','Тип','select',['expense','income']),F('amount','Сумма, ₽','number',null,{req:1}),F('category','Категория'),F('place','Куда потратил / откуда доход'),F('date','Дата','date',null,{req:1}),F('note','Заметка','textarea')],t,function(o){Object.assign(t,o);t.amount=Math.abs(Number(o.amount)||0)},function(){S.finance.transactions=S.finance.transactions.filter(function(x){return x!==t})})}
+function vFinance(){
+ var t=monthTotals(activeMonth),prev=monthTotals(monthShift(activeMonth,-1)),cap=Number(S.finance.initialCapital)||0;
+ var change=pctChange(t.balance,prev.balance),sign=t.balance>=0?'+':'−';
+ var h='<h1>Финансы</h1><div class="card hero-card"><div class="section-kicker">Общий капитал</div><div class="fin-total">'+rub(cap+S.finance.transactions.reduce(function(s,x){return s+(x.type==='income'?txAmount(x):-txAmount(x))},0))+'</div><label>Стартовый капитал, ₽</label><input type="number" step="any" data-in="capital" value="'+esc(S.finance.initialCapital)+'"><div class="mute" style="margin-top:7px">Стартовый капитал плюс все операции.</div></div>';
+ h+='<div class="card"><div class="row between"><button class="btn small" data-act="fin-month" data-v="-1">‹</button><b style="text-transform:capitalize">'+esc(monthLabel(activeMonth))+'</b><button class="btn small" data-act="fin-month" data-v="1">›</button></div><div class="section-kicker" style="margin-top:18px">Баланс месяца</div><div class="fin-total '+(t.balance>=0?'fin-positive':'fin-negative')+'">'+(t.balance>0?'+':'')+rub(t.balance)+'</div><div class="row between" style="margin-top:12px"><span class="mute">Доходы</span><b>'+rub(t.income)+'</b></div><div class="row between"><span class="mute">Расходы</span><b>'+rub(t.expense)+'</b></div><div class="mute" style="margin-top:10px">К предыдущему месяцу: '+(change===null?'нет базы':(change>=0?'+':'')+change.toFixed(1).replace('.',',')+'%')+'</div></div>';
+ h+='<div class="card"><h2>Добавить операцию</h2><button class="btn primary" style="width:100%" data-act="fin-add">＋ Новая транзакция</button></div>';
+ var cats={};monthTx(activeMonth).filter(function(x){return x.type==='expense'}).forEach(function(x){var k=x.category||'Другое';cats[k]=(cats[k]||0)+txAmount(x)});var total=t.expense,parts=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
+ var stops=[],acc=0,colors=['#f5f5f7','#bcbcc1','#85858b','#5b5b60','#3c3c40','#d5d5d8','#707075','#99999e'];parts.forEach(function(k,i){var start=total?acc/total*100:0;acc+=cats[k];stops.push(colors[i%colors.length]+' '+start+'% '+(total?acc/total*100:0)+'%')});
+ h+='<div class="card"><h2>Расходы по категориям</h2>'+(total?'<div class="fin-donut" style="background:conic-gradient('+stops.join(',')+')"></div>':'<div class="mute" style="text-align:center;padding:35px 0">Пока нет расходов за этот месяц</div>')+'<div class="fin-legend">'+parts.map(function(k,i){return '<span><i class="fin-dot" style="background:'+colors[i%colors.length]+'"></i>'+esc(k)+'</span><b>'+rub(cats[k])+'</b><span class="mute" style="text-align:right">'+(total?Math.round(cats[k]/total*100):0)+'%</span>'}).join('')+'</div><div class="kv"><span>Доходы</span><b>'+rub(t.income)+'</b></div></div>';
+ h+='<div class="card"><h2>Сравнение по месяцам</h2><div class="mute">Доходы и расходы · последние 6 месяцев</div><div class="fin-chart">'+Array.from({length:6},function(_,i){var key=monthShift(activeMonth,i-5),z=monthTotals(key),max=Math.max(1,...Array.from({length:6},function(_,j){var q=monthTotals(monthShift(activeMonth,j-5));return Math.max(q.income,q.expense)}));return '<div class="fin-month"><div class="fin-bars"><i class="fin-bar" style="height:'+Math.max(2,z.income/max*100)+'%"></i><i class="fin-bar out" style="height:'+Math.max(2,z.expense/max*100)+'%"></i></div><small>'+key.slice(5)+'</small></div>'}).join('')+'</div><div class="row" style="margin-top:10px"><span class="mute">■ Доходы</span><span class="mute">■ Расходы</span></div></div>';
+ var list=monthTx(activeMonth).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+ h+='<div class="card"><div class="row between"><h2>Все операции</h2><b>'+list.length+'</b></div>'+(list.length?list.map(function(x){return '<div class="item" data-act="fin-edit" data-id="'+esc(x.id)+'"><div class="row between"><b>'+esc(x.place||x.category||'Операция')+'</b><b class="'+(x.type==='income'?'fin-positive':'fin-negative')+'">'+(x.type==='income'?'+':'−')+rub(txAmount(x))+'</b></div><div class="mute">'+esc(x.category||'Без категории')+' · '+esc(x.date||'')+'</div></div>'}).join(''):'<p class="mute">Операций за этот месяц пока нет.</p>')+'</div>';
+ return h;
+}
+function vMove(){var m=S.moves,h='<h1>Переезд</h1><div class="card"><h2>План переезда</h2>'+[['country','Страна'],['city','Город'],['monthlyIncome','Необходимый доход в месяц, ₽'],['method','Способ переезда'],['date','Когда планируешь']].map(function(a){return '<label>'+a[1]+'</label><input '+(a[0]==='date'?'type="date"':'')+' data-in="move" data-k="'+a[0]+'" value="'+esc(m[a[0]]||'')+'">' }).join('')+'<label>Заметки и условия</label><textarea data-in="move" data-k="notes">'+esc(m.notes||'')+'</textarea></div><div class="card"><div class="row between"><h2>Шаги к переезду</h2><button class="btn small" data-act="move-step">＋ Добавить</button></div>'+(m.steps.length?m.steps.map(function(x,i){return '<div class="item"><label><input type="checkbox" data-in="move-check" data-k="'+i+'" '+(x.done?'checked':'')+' style="width:auto;min-height:0;margin-right:8px">'+esc(x.text)+'</label></div>'}).join(''):'<p class="mute">Добавляй конкретные шаги и отмечай выполненные.</p>')+'</div>';return h}
+function vEducation(){return '<h1>Образование</h1>'+countryCard()}
+function vMetrics(){
+ var a=wk,b=addDays(a,6),m=metrics(a,b),r=S.reviews[a]||{},extra=S.metricExtra[a]||{};
+ var rows=[['Сон, часов',m.sleep],['Энергия, 1–5',m.energy],['Настроение, 1–5',m.mood],['Футбольные занятия',m.fbCount],['Дней с минимумом',m.minDays]];
+ var h='<h1>Метрика</h1><div class="card"><div class="row between"><button class="btn small" data-act="wknav" data-v="-1">‹</button><b>'+ru(a)+' – '+ru(b)+'</b><button class="btn small" data-act="wknav" data-v="1">›</button></div><div class="metric-grid" style="margin-top:15px">'+rows.map(function(x){return '<div class="metric-tile"><div class="mute">'+x[0]+'</div><div class="metric-value">'+f1(x[1])+'</div></div>'}).join('')+'</div></div>';
+ h+='<div class="card"><h2>Дополнительные показатели</h2><p class="mute">Добавляй свои числовые метрики. Среднее рассчитывается за выбранную неделю.</p>'+Object.keys(extra).map(function(k){return '<label>'+esc(k)+'</label><input type="number" step="any" data-in="metric-extra" data-k="'+esc(k)+'" value="'+esc(extra[k])+'">' }).join('')+'<button class="btn small" data-act="metric-add">＋ Добавить показатель</button></div>';
+ h+='<div class="card"><h2>Обзор недели</h2>'+[['worked','Что сработало'],['failed','Что не сработало'],['blocked','Что мешало'],['change','Одно изменение на следующую неделю']].map(function(x){return '<label>'+x[1]+'</label><textarea data-in="review" data-k="'+x[0]+'">'+esc(r[x[0]]||'')+'</textarea>'}).join('')+'</div>';
+ h+='<div class="card"><h2>Средние значения за месяц</h2>'+monthAverageTable(wk.slice(0,7))+'</div>';return h;
+}
+function monthAverageTable(month){var keys=Object.keys(S.days).filter(function(k){return k.slice(0,7)===month}),d=keys.map(function(k){return S.days[k]});return [['Сон, ч',avg(d.map(function(x){return x.sleep}))],['Энергия',avg(d.map(function(x){return x.energy}))],['Настроение',avg(d.map(function(x){return x.mood}))]].map(function(x){return '<div class="kv"><span>'+x[0]+'</span><b>'+f1(x[1])+'</b></div>'}).join('')+'<div class="mute">По '+keys.length+' заполненным дням. Месяц можно сменить в обзоре недели.</div>'}
+function vGoals(){var h='<h1>Цели</h1><div class="card"><div class="row between"><h2>Мои цели</h2><button class="btn small" data-act="goal-add">＋ Добавить</button></div>'+(S.goals2027.length?S.goals2027.map(function(g){return '<div class="item" data-act="goal-edit" data-id="'+esc(g.id)+'"><div class="row between"><b>'+esc(g.title)+'</b><span class="badge">'+esc(g.status||'В процессе')+'</span></div><div class="mute">'+esc(g.category||'')+(g.deadline?' · до '+ruY(g.deadline):'')+'</div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,Number(g.progress)||0))+'%"></i></div><div class="mute">'+(Number(g.progress)||0)+'% выполнено</div></div>'}).join(''):'<p class="mute">Здесь будут твои цели и их прогресс.</p>')+'</div>';
+ var y=S.yearReview;h+='<div class="card"><div class="section-kicker">Рефлексия</div><h2>Итоги 2026 и цели на 2027</h2>'+[['done','Что я сделал за 2026'],['notDone','Что не успел сделать'],['mistakes','Главные ошибки'],['lessons','Чему меня научил 2026'],['fix','Что хочу исправить'],['introduce','Что хочу внедрить']].map(function(x){return '<label>'+x[1]+'</label><textarea data-in="year" data-k="'+x[0]+'">'+esc(y[x[0]]||'')+'</textarea>'}).join('')+'<h2 style="margin-top:18px">Три главные цели 2027</h2>'+[0,1,2].map(function(i){return '<label>Цель '+(i+1)+'</label><textarea data-in="year-goal" data-k="'+i+'">'+esc(y.goals[i]||'')+'</textarea>'}).join('')+'</div>';return h}
+function vProfile(){var h='<h1>Профиль</h1><div class="card"><div class="row between"><h2>Идеи</h2><button class="btn small" data-act="add" data-v="ideas">＋ Записать</button></div>';sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});h+='</div><div class="card"><h2>Резервная копия</h2><p class="mute">Экспортируй все данные или восстанови их из JSON-файла. Старые записи сохраняются.</p><button class="btn primary" data-act="export">Экспортировать копию</button><label>Импорт из файла</label><input type="file" accept=".json,application/json" id="imp"><label>Или вставить JSON</label><textarea id="impText"></textarea><button class="btn" data-act="importtext">Восстановить данные</button></div><div class="card"><h2>Старые инструменты</h2><p class="mute">Записи футбола, LEGO, клиентов и шаблоны сообщений сохранены в данных. Здесь можно открыть прежний журнал.</p><button class="btn" data-act="legacy">Открыть старый журнал</button></div>';return h}
+var newViews={today:vToday,finance:vFinance,move:vMove,education:vEducation,metrics:vMetrics,goals:vGoals,profile:vProfile};
+var newTabs=[['today','today','Сегодня'],['finance','finance','Финансы'],['move','move','Переезд'],['education','education','Образование'],['metrics','metrics','Метрика'],['goals','goals','Цели'],['profile','profile','Профиль']];
+var newIcons={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>',finance:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/>',move:'<path d="M3 12h18m-6-6 6 6-6 6"/>',education:'<path d="M2 9l10-5 10 5-10 5L2 9zm4 3v5c4 3 8 3 12 0v-5"/>',metrics:'<path d="M3 3v18h18M7 14l4-4 3 3 6-7"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/> '};
+tab='today';
+render=function(){var root=$('#app');root.innerHTML=newViews[tab]();$('#nav').innerHTML=newTabs.map(function(t){return '<button data-act="new-tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+newIcons[t[1]]+'</svg><span>'+t[2]+'</span></button>'}).join('');var f=$('#imp');if(f)f.addEventListener('change',function(){var r=new FileReader();r.onload=function(){doImport(String(r.result))};if(f.files[0])r.readAsText(f.files[0])});var heading=root.querySelector('h1');if(heading){var sub=document.createElement('p');sub.className='glass-caption';sub.textContent=({today:'Твой ежедневный ритм',finance:'Доходы, расходы и капитал',move:'Маршрут к новой стране',education:'Университеты и поступление',metrics:'Наблюдения и динамика',goals:'Приоритеты и результаты',profile:'Идеи и данные'})[tab];heading.insertAdjacentElement('afterend',sub)}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,v=b.dataset.v;if(a==='new-tab'){tab=v;render();window.scrollTo(0,0)}else if(a==='fin-month'){activeMonth=monthShift(activeMonth,Number(v));render()}else if(a==='fin-add')finAdd();else if(a==='fin-edit')editTx(b.dataset.id);else if(a==='move-step'){openForm('Шаг переезда',[F('text','Что нужно сделать','text',null,{req:1})],{},function(o){S.moves.steps.push({text:o.text,done:false});save();render()})}else if(a==='goal-add'){openForm('Новая цель',[F('title','Цель','text',null,{req:1}),F('category','Категория'),F('deadline','Дедлайн','date'),F('status','Статус','select',['В процессе','Выполнена','Отложена']),F('progress','Прогресс, %','number')],{status:'В процессе',progress:0},function(o){o.id=uid();S.goals2027.push(o);save();render()})}else if(a==='goal-edit'){var g=S.goals2027.find(function(x){return x.id===b.dataset.id});if(g)openForm('Изменить цель',[F('title','Цель','text',null,{req:1}),F('category','Категория'),F('deadline','Дедлайн','date'),F('status','Статус','select',['В процессе','Выполнена','Отложена']),F('progress','Прогресс, %','number')],g,function(o){Object.assign(g,o);save();render()},function(){S.goals2027=S.goals2027.filter(function(x){return x!==g});save();render()})}else if(a==='metric-add'){openForm('Новая метрика',[F('name','Название показателя','text',null,{req:1})],{},function(o){var all=S.metricExtra[wk]||(S.metricExtra[wk]={});if(!Object.prototype.hasOwnProperty.call(all,o.name))all[o.name]='';save();render()})}else if(a==='legacy'){tab='today';rec='football';render();toast('Старый журнал доступен в исходных данных; основной экран сохранён')}});
+function newFields(e){var t=e.target,w=t.dataset&&t.dataset.in;if(!w)return;var k=t.dataset.k;if(w==='capital')S.finance.initialCapital=Number(t.value)||0;else if(w==='move')S.moves[k]=t.value;else if(w==='move-check'){S.moves.steps[Number(k)].done=t.checked;save();render();return}else if(w==='year')S.yearReview[k]=t.value;else if(w==='year-goal')S.yearReview.goals[Number(k)]=t.value;else if(w==='metric-extra'){var a=S.metricExtra[wk]||(S.metricExtra[wk]={});a[k]=t.value}save()}
+document.addEventListener('input',newFields);document.addEventListener('change',newFields);
 
 render();
 window.__S=function(){return S};
