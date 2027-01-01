@@ -598,15 +598,9 @@ function tr(s){
  if(Object.prototype.hasOwnProperty.call(EN_TEXT,v))return EN_TEXT[v];
  var prefixes=[['Сегодня, ','Today, '],['Текст версии ','Message version '],['Шаблон ','Template '],['Последняя копия: ','Last backup: '],['Готово: ','Completed: '],['Заполни: ','Please complete: '],[' · до ',' · due '],[' · решать с ',' · decide by ']];
  for(var i=0;i<prefixes.length;i++)if(v.indexOf(prefixes[i][0])===0)return prefixes[i][1]+v.slice(prefixes[i][0].length);
- var out=v,keys=Object.keys(EN_TEXT).filter(function(k){return k.length>=3&&k.trim()===k}).sort(function(a,b){return b.length-a.length});
- keys.forEach(function(k){
-  var escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\function tr(s){return uiLang==='en'&&Object.prototype.hasOwnProperty.call(EN_TEXT,String(s))?EN_TEXT[String(s)]:String(s)}');
-  var before=/^[A-Za-zА-Яа-яЁё0-9]/.test(k),after=/[A-Za-zА-Яа-яЁё0-9]$/.test(k);
-  var pattern=(before?'(^|[^A-Za-zА-Яа-яЁё0-9])':'')+escaped+(after?'(?=$|[^A-Za-zА-Яа-яЁё0-9])':'');
-  var re=new RegExp(pattern,'g');
-  out=out.replace(re,function(match,prefix){return (before?(prefix||''):'')+EN_TEXT[k]});
- });
- out=out.replace(/(\d+(?:[.,]\d+)?)\s*ч(?![А-Яа-яЁё])/g,'$1 h');
+ var out=v,keys=Object.keys(EN_TEXT).filter(function(k){return k.length>=3&&k.trim()===k}).sort(function(x,y){return y.length-x.length});
+ keys.forEach(function(k){var pos=0,word=/[A-Za-zА-Яа-яЁё0-9]/;while((pos=out.indexOf(k,pos))!==-1){var before=pos?out.charAt(pos-1):'',after=out.charAt(pos+k.length),left=/^[A-Za-zА-Яа-яЁё0-9]/.test(k),right=/[A-Za-zА-Яа-яЁё0-9]$/.test(k);if((!left||!word.test(before))&&(!right||!word.test(after))){out=out.slice(0,pos)+EN_TEXT[k]+out.slice(pos+k.length);pos+=EN_TEXT[k].length}else pos+=k.length}});
+ out=out.replace(/([0-9]+(?:[.,][0-9]+)?)\\s*ч(?![А-Яа-яЁё])/g,'$1 h');
  return out;
 }
 function localize(root){
