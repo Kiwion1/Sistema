@@ -353,6 +353,43 @@ input:focus,select:focus,textarea:focus{border-color:#66666d;outline:none}
 @media(prefers-reduced-motion:no-preference){.card,.item,.btn,.nav button,.template-accordion summary{transition:background .16s ease,border-color .16s ease,transform .16s ease}.btn:active,.nav button:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){.card,.item,.btn,.nav button,.template-accordion summary{transition:none!important}}
 
+
+/* Education: ordered, collapsible country plans */
+.education-card{padding:5px 0 0}
+.education-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 16px}
+.education-heading h2{margin:0}
+.education-heading p{margin:5px 0 0;font-size:12px}
+.education-empty{padding:18px 0;color:var(--mute);font-size:14px}
+.education-country{border-top:1px solid var(--line)}
+.education-country:last-child{border-bottom:1px solid var(--line)}
+.education-country summary{display:flex;align-items:center;gap:12px;min-height:62px;cursor:pointer;list-style:none}
+.education-country summary::-webkit-details-marker{display:none}
+.education-country summary:after{content:"";width:8px;height:8px;border-right:1.7px solid #99999f;border-bottom:1.7px solid #99999f;transform:rotate(45deg);margin:0 5px 4px 2px;flex:0 0 8px;transition:transform .2s ease}
+.education-country[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.education-country-index{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.education-country-name{font-size:15px;font-weight:650;flex:1;min-width:0;overflow-wrap:anywhere}
+.education-country-progress{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.education-country-content{padding:0 0 16px 27px}
+.education-country-actions{justify-content:flex-start;margin:0 0 12px}
+.education-country-actions .btn{min-height:34px}
+.education-progress{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:11px}
+.education-progress-track{height:3px;background:var(--soft);border-radius:9px;overflow:hidden;flex:1}
+.education-progress-track i{display:block;height:100%;background:#e8e8ea;border-radius:9px}
+.education-task{padding:12px 0;border-top:1px solid #242428}
+.education-task-title{align-items:flex-start;gap:8px}
+.education-task-title b{font-size:13px;line-height:1.4;min-width:0}
+.education-task-title .btn{flex:0 0 auto}
+.education-task .mute{font-size:11px;margin-top:3px}
+.education-task-note{font-size:13px;line-height:1.5;color:#c5c5ca;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.education-source{display:inline-block;font-size:12px;margin-top:7px;overflow-wrap:anywhere}
+.education-no-tasks{font-size:12px;margin:12px 0 2px}
+@media(max-width:370px){.education-country-content{padding-left:19px}.education-country summary{gap:9px}.education-heading{align-items:flex-start}.education-heading .btn{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.education-country summary:after{transition:none!important}}
+/* Quiet monochrome polish */
+h1{font-weight:690;letter-spacing:-.05em}
+.card{box-shadow:none}
+.metric-tile{background:#151517}
+.nav{box-shadow:0 6px 24px #0007}
 </style>
 </head>
 <body>
@@ -662,7 +699,25 @@ vAnalysis=function(){refreshV2();var total=S.msgs.length,rep=S.msgs.filter(repli
 views.ana=vAnalysis;
 var oldRecV2=vRec;
 vRec=function(){var h=oldRecV2();if(rec==='msgs')h=h.replace('</div><button class="btn primary"','</div><div style="margin:8px 0">'+b2('Шаблоны и справочники','goto-analysis')+'</div><button class="btn primary"');return h};views.rec=vRec;
-function countryCard(){var h='<div class="card"><div class="row between"><h2>Поступление</h2>'+b2('+ Страна','country-add')+'</div>';S.admissions.forEach(function(c){var done=c.tasks.filter(function(t){return t.s==='Готово'}).length;h+='<div class="item"><div class="row between"><b>'+esc(c.name)+'</b>'+b2('Изменить','country-edit',c.id)+'</div><p class="mute">Готово: '+done+' из '+c.tasks.length+'</p>'+bar(done,c.tasks.length)+b2('+ Задача','task-add',c.id);c.tasks.forEach(function(t){h+='<div class="item"><div class="row between"><b>'+esc(t.t)+'</b>'+b2('Изменить','task-edit',c.id+'|'+t.id)+'</div><div class="mute">'+esc(t.s||'Не начато')+(t.deadline?' · '+esc(t.deadline):'')+'</div>';if(t.n)h+='<div style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(t.n)+'</div>';if(t.link){h+=/^https?:\/\//i.test(t.link)?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere">Открыть источник</a>':'<div>'+esc(t.link)+'</div>'}h+='</div>'});h+='</div>'});return h+'</div>'}
+function countryCard(){
+ var h='<div class="education-heading"><div><h2>Поступление</h2><p class="mute">Страны и задачи по каждому направлению</p></div>'+b2('+ Страна','country-add')+'</div>';
+ if(!S.admissions.length)h+='<div class="education-empty">Пока нет направлений. Добавь страну, чтобы собрать план поступления.</div>';
+ S.admissions.forEach(function(c,index){
+  var done=c.tasks.filter(function(t){return t.s==='Готово'}).length,total=c.tasks.length;
+  h+='<details class="education-country"><summary><span class="education-country-index">'+String(index+1).padStart(2,'0')+'</span><span class="education-country-name">'+esc(c.name)+'</span><span class="education-country-progress">'+done+'/'+total+'</span></summary>';
+  h+='<div class="education-country-content"><div class="row between education-country-actions">'+b2('Изменить страну','country-edit',c.id)+b2('+ Задача','task-add',c.id)+'</div>';
+  h+='<div class="education-progress"><div class="education-progress-track"><i style="width:'+(total?done/total*100:0)+'%"></i></div><span class="mute">Выполнено '+done+' из '+total+'</span></div>';
+  if(total)c.tasks.forEach(function(t){
+   h+='<div class="education-task"><div class="row between education-task-title"><b>'+esc(t.t)+'</b>'+b2('Изменить','task-edit',c.id+'|'+t.id)+'</div>';
+   h+='<div class="mute">'+esc(t.s||'Не начато')+(t.deadline?' · '+esc(t.deadline):'')+'</div>';
+   if(t.n)h+='<p class="education-task-note">'+esc(t.n)+'</p>';
+   if(t.link)h+=(t.link.indexOf('http://')===0||t.link.indexOf('https://')===0)?'<a class="education-source" href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a>':'<div class="education-source">'+esc(t.link)+'</div>';
+   h+='</div>';
+  });else h+='<p class="mute education-no-tasks">Задач пока нет. Добавь первый следующий шаг.</p>';
+  h+='</div></details>';
+ });
+ return '<div class="card education-card">'+h+'</div>';
+}
 var oldMoreV2=vMore;
 vMore=function(){var h=oldMoreV2(),p=h.indexOf('<div class="card"><h2>Идеи');return p<0?h:'<h1>Ещё</h1>'+countryCard()+h.slice(p)};views.more=vMore;
 var oldWeekV2=vWeek;
