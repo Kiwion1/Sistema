@@ -253,6 +253,33 @@ input,select,textarea{background:#151517;border:1px solid #303035;border-radius:
 }
 @media(prefers-reduced-motion:reduce){.template-accordion summary:after,.bar i{transition:none!important}}
 
+
+/* Sistema 2027 — structured Life System-inspired layout, monochrome */
+.profile-intro{padding:21px;background:linear-gradient(135deg,#1d1d20 0%,#111113 68%);border-color:#3a3a40}
+.profile-intro h2{font-size:23px!important;letter-spacing:-.045em}
+.template-library{padding:17px 18px 8px}
+.template-library>.row{align-items:flex-start;margin-bottom:12px}
+.template-library>.row>div{min-width:0;flex:1}
+.template-accordion{border-top:1px solid #303035}
+.template-accordion:last-child{border-bottom:1px solid #303035}
+.template-accordion summary{display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;list-style:none;font-weight:650;font-size:15px}
+.template-accordion summary::-webkit-details-marker{display:none}
+.template-accordion summary:after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:1.8px solid #a1a1a6;border-bottom:1.8px solid #a1a1a6;transform:rotate(45deg) translateY(-2px);transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+.template-accordion[open] summary:after{transform:rotate(225deg) translate(-2px,-1px)}
+.template-name{min-width:0;overflow-wrap:anywhere}
+.template-open-label{margin-left:auto;color:#85858c;font-size:11px;font-weight:500;white-space:nowrap}
+.template-body{padding:0 0 16px;overflow:hidden}
+.template-body p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d0d0d4;font-size:14px;line-height:1.6;margin:0 0 13px}
+.template-body .row{gap:8px}
+.template-body .btn{flex:1}
+@media(prefers-reduced-motion:no-preference){
+ .template-accordion[open] .template-body{animation:templateReveal .24s cubic-bezier(.2,.7,.2,1) both}
+ .profile-intro{animation:profileRise .32s ease both}
+ @keyframes templateReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes profileRise{from{opacity:.7;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.template-accordion summary:after{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -673,7 +700,23 @@ function vMetrics(){
 function monthAverageTable(month){var keys=Object.keys(S.days).filter(function(k){return k.slice(0,7)===month}),d=keys.map(function(k){return S.days[k]});return [['Сон, ч',avg(d.map(function(x){return x.sleep}))],['Энергия',avg(d.map(function(x){return x.energy}))],['Настроение',avg(d.map(function(x){return x.mood}))]].map(function(x){return '<div class="kv"><span>'+x[0]+'</span><b>'+f1(x[1])+'</b></div>'}).join('')+'<div class="mute">По '+keys.length+' заполненным дням. Месяц можно сменить в обзоре недели.</div>'}
 function vGoals(){var h='<h1>Цели</h1><div class="card"><div class="row between"><h2>Мои цели</h2><button class="btn small" data-act="goal-add">＋ Добавить</button></div>'+(S.goals2027.length?S.goals2027.map(function(g){return '<div class="item" data-act="goal-edit" data-id="'+esc(g.id)+'"><div class="row between"><b>'+esc(g.title)+'</b><span class="badge">'+esc(g.status||'В процессе')+'</span></div><div class="mute">'+esc(g.category||'')+(g.deadline?' · до '+ruY(g.deadline):'')+'</div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,Number(g.progress)||0))+'%"></i></div><div class="mute">'+(Number(g.progress)||0)+'% выполнено</div></div>'}).join(''):'<p class="mute">Здесь будут твои цели и их прогресс.</p>')+'</div>';
  var y=S.yearReview;h+='<div class="card"><div class="section-kicker">Рефлексия</div><h2>Итоги 2026 и цели на 2027</h2>'+[['done','Что я сделал за 2026'],['notDone','Что не успел сделать'],['mistakes','Главные ошибки'],['lessons','Чему меня научил 2026'],['fix','Что хочу исправить'],['introduce','Что хочу внедрить']].map(function(x){return '<label>'+x[1]+'</label><textarea data-in="year" data-k="'+x[0]+'">'+esc(y[x[0]]||'')+'</textarea>'}).join('')+'<h2 style="margin-top:18px">Три главные цели 2027</h2>'+[0,1,2].map(function(i){return '<label>Цель '+(i+1)+'</label><textarea data-in="year-goal" data-k="'+i+'">'+esc(y.goals[i]||'')+'</textarea>'}).join('')+'</div>';return h}
-function vProfile(){var h='<h1>Профиль</h1><div class="card"><div class="row between"><h2>Идеи</h2><button class="btn small" data-act="add" data-v="ideas">＋ Записать</button></div>';sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});h+='</div><div class="card"><h2>Резервная копия</h2><p class="mute">Экспортируй все данные или восстанови их из JSON-файла. Старые записи сохраняются.</p><button class="btn primary" data-act="export">Экспортировать копию</button><label>Импорт из файла</label><input type="file" accept=".json,application/json" id="imp"><label>Или вставить JSON</label><textarea id="impText"></textarea><button class="btn" data-act="importtext">Восстановить данные</button></div><div class="card"><h2>Ранее созданные записи</h2><p class="mute">История футбола, LEGO и клиентов из прежней версии Sistema сохранена. Открой нужный список, чтобы просмотреть или изменить записи.</p>';[['football','Футбол'],['lego','LEGO'],['msgs','Клиенты и монтаж']].forEach(function(a){var arr=sorted(S[a[0]]);h+='<details class="glass-fold"><summary>'+a[1]+' <span class="fold-count">'+arr.length+'</span></summary>'+(arr.length?arr.map(function(x){var title=a[0]==='football'?(x.type||'Занятие')+' · '+(x.note||''):a[0]==='lego'?(x.item||'Продажа')+' · '+money(x.sum):(x.to||'Контакт')+' · '+(x.status||'');return '<div class="item" data-act="edit" data-v="'+a[0]+'" data-id="'+esc(x.id)+'"><b>'+esc(title)+'</b><div class="mute">'+esc(x.date||'')+'</div></div>'}).join(''):'<p class="mute">Записей нет.</p>')+'</details>'});h+='</div><div class="card"><h2>Шаблоны сообщений</h2>';Object.keys(S.templates||{}).forEach(function(k){h+='<label>'+esc(k)+'</label><textarea data-in="tpl" data-k="'+esc(k)+'">'+esc(S.templates[k]||'')+'</textarea>'});h+='</div>';return h}
+function vProfile(){
+ var h='<h1>Профиль</h1>';
+ h+='<div class="card profile-intro"><div class="section-kicker">Личное пространство</div><h2 style="font-size:22px;margin:7px 0">Идеи, шаблоны и данные</h2><p class="mute" style="margin:0">Собранные материалы и настройки Sistema в одном месте.</p></div>';
+ h+='<div class="card"><div class="row between"><h2>Идеи</h2><button class="btn small" data-act="add" data-v="ideas">＋ Записать</button></div>';
+ sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
+ h+='</div>';
+ var templateKeys=Object.keys(S.templates||{});
+ h+='<div class="card template-library"><div class="row between"><div><h2 style="margin:0">Шаблоны для монтажа</h2><p class="mute" style="margin:6px 0 0">Открой нужный шаблон, чтобы прочитать, изменить или скопировать текст.</p></div><button class="btn primary small" data-v2="template-add">＋ Добавить</button></div>';
+ if(templateKeys.length)templateKeys.forEach(function(k){h+='<details class="template-accordion"><summary><span class="template-name">'+esc(k)+'</span><span class="template-open-label">Открыть</span></summary><div class="template-body"><p>'+esc(S.templates[k]||'Нет текста')+'</p><div class="row"><button class="btn small" data-v2="template-edit" data-v="'+esc(k)+'">Редактировать</button><button class="btn small" data-v2="template-copy" data-v="'+esc(k)+'">Скопировать</button></div></div></details>'});
+ else h+='<p class="mute" style="margin:16px 0 2px">Пока нет шаблонов. Добавь первый вариант сообщения.</p>';
+ h+='</div>';
+ h+='<div class="card"><h2>Резервная копия</h2><p class="mute">Экспортируй все данные или восстанови их из JSON-файла. Перед импортом сохрани текущую копию.</p><button class="btn primary" data-act="export">Экспортировать копию</button><label>Импорт из файла</label><input type="file" accept=".json,application/json" id="imp"><label>Или вставить JSON</label><textarea id="impText"></textarea><button class="btn" data-act="importtext">Восстановить данные</button></div>';
+ h+='<div class="card"><h2>Ранее созданные записи</h2><p class="mute">История футбола, LEGO и клиентов из прежней версии Sistema сохранена.</p>';
+ [['football','Футбол'],['lego','LEGO'],['msgs','Клиенты и монтаж']].forEach(function(a){var arr=sorted(S[a[0]]);h+='<details class="glass-fold"><summary>'+a[1]+' <span class="fold-count">'+arr.length+'</span></summary>'+(arr.length?arr.map(function(x){var title=a[0]==='football'?(x.type||'Занятие')+' · '+(x.note||''):a[0]==='lego'?(x.item||'Продажа')+' · '+money(x.sum):(x.to||'Контакт')+' · '+(x.status||'');return '<div class="item" data-act="edit" data-v="'+a[0]+'" data-id="'+esc(x.id)+'"><b>'+esc(title)+'</b><div class="mute">'+esc(x.date||'')+'</div></div>'}).join(''):'<p class="mute">Записей нет.</p>')+'</details>'});
+ h+='</div>';
+ return h;
+}
 var newViews={today:vToday,finance:vFinance,move:vMove,education:vEducation,metrics:vMetrics,goals:vGoals,profile:vProfile};
 var newTabs=[['today','today','Сегодня'],['finance','finance','Финансы'],['move','move','Переезд'],['education','education','Образование'],['metrics','metrics','Метрика'],['goals','goals','Цели'],['profile','profile','Профиль']];
 var newIcons={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>',finance:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/>',move:'<path d="M3 12h18m-6-6 6 6-6 6"/>',education:'<path d="M2 9l10-5 10 5-10 5L2 9zm4 3v5c4 3 8 3 12 0v-5"/>',metrics:'<path d="M3 3v18h18M7 14l4-4 3 3 6-7"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/> '};
