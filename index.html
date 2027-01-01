@@ -598,7 +598,7 @@ function localize(root){
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
  while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){
-  var p=n.parentElement;if(!p||p.closest('textarea,[data-user-content],.template-body,.template-name'))return;
+  var p=n.parentElement;if(!p||p.closest('textarea,[data-user-content],.template-body,.template-name,.item,.move-plan,.metric-custom,.education-country'))return;
   var raw=n.nodeValue,trim=raw.trim();if(!trim)return;
   var translated=EN_TEXT[trim];
   if(!translated){var keys=Object.keys(EN_TEXT).filter(function(k){return k.length>3&&trim.indexOf(k)>=0}).sort(function(a,b){return b.length-a.length});translated=trim;keys.forEach(function(k){translated=translated.split(k).join(EN_TEXT[k])});}
@@ -633,7 +633,7 @@ function editRec(kind,id){
 }
 
 /* ---------- data ---------- */
-function doImport(txt){try{var o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.days)throw 0;if(!confirm('Заменить текущие данные копией?'))return;var d=DEF();for(var k in o)d[k]=o[k];S=d;save();render();toast('Данные восстановлены')}catch(e){toast('Это не похоже на копию из приложения')}}
+function doImport(txt){try{var o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.days)throw 0;if(!ask('Заменить текущие данные копией?'))return;var d=DEF();for(var k in o)d[k]=o[k];S=d;save();render();toast('Данные восстановлены')}catch(e){toast('Это не похоже на копию из приложения')}}
 function exportData(){
  var txt=JSON.stringify(S,null,1);S.lastBackup=todayISO();save();
  var blob=new Blob([txt],{type:'application/json'}),a=document.createElement('a');
@@ -660,7 +660,7 @@ document.addEventListener('click',function(e){
  else if(a==='export')exportData();
  else if(a==='copyall'){S.lastBackup=todayISO();save();copyText(JSON.stringify(S),'Копия скопирована текстом');render()}
  else if(a==='importtext')doImport($('#impText').value);
- else if(a==='delidea'){if(confirm('Удалить идею?')){S.ideas.splice(Number(v),1);save();render()}}
+ else if(a==='delidea'){if(ask('Удалить идею?')){S.ideas.splice(Number(v),1);save();render()}}
 });
 function onField(e){
  var t=e.target,w=t.dataset&&t.dataset.in;if(!w)return;var k=t.dataset.k;
