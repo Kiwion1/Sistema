@@ -564,6 +564,13 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
 function newFields(e){var t=e.target,w=t.dataset&&t.dataset.in;if(!w)return;var k=t.dataset.k;if(w==='capital')S.finance.initialCapital=Number(t.value)||0;else if(w==='move')S.moves[k]=t.value;else if(w==='move-check'){S.moves.steps[Number(k)].done=t.checked;save();render();return}else if(w==='year')S.yearReview[k]=t.value;else if(w==='year-goal')S.yearReview.goals[Number(k)]=t.value;else if(w==='metric-extra'){var a=S.metricExtra[wk]||(S.metricExtra[wk]={});a[k]=t.value}save()}
 document.addEventListener('input',newFields);document.addEventListener('change',newFields);
 
+
+/* Finance income breakdown and forward-compatible restore */
+function incomeBreakdown(){var a={};monthTx(activeMonth).filter(function(x){return x.type==='Доход'}).forEach(function(x){var k=x.category||'Другое';a[k]=(a[k]||0)+txAmount(x)});var keys=Object.keys(a).sort(function(x,y){return a[y]-a[x]});var sum=keys.reduce(function(n,k){return n+a[k]},0);return '<h2 style="margin-top:20px">Доходы по категориям</h2>'+(keys.length?'<div class="fin-legend">'+keys.map(function(k){return '<span>'+esc(k)+'</span><b>'+rub(a[k])+'</b><span class="mute" style="text-align:right">'+(sum?Math.round(a[k]/sum*100):0)+'%</span>'}).join('')+'</div>':'<p class="mute">Доходов за этот месяц пока нет.</p>')}
+var oldFinanceView=vFinance;
+vFinance=function(){var h=oldFinanceView();var p=h.indexOf('<div class="card"><h2>Сравнение по месяцам');if(p>=0)h=h.slice(0,p)+ '<div class="card">'+incomeBreakdown()+'</div>'+h.slice(p);return h};
+doImport=function(txt){try{var o=JSON.parse(txt);if(!o||typeof o!=='object'||Array.isArray(o)||!o.days||typeof o.days!=='object'||Array.isArray(o.days))throw Error('backup');if(!confirm('Заменить текущие данные копией?'))return;var d=DEF();Object.keys(o).forEach(function(k){if(nameOk(k))d[k]=o[k]});if(!Array.isArray(d.football)||!Array.isArray(d.lego)||!Array.isArray(d.ideas)||!Array.isArray(d.cps)||!d.reviews||!d.goals)throw Error('backup');S=migrateV2(d);ensure2027();refreshV2();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось восстановить: проверь файл копии')}};
+
 render();
 window.__S=function(){return S};
 })();
