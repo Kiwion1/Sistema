@@ -200,6 +200,59 @@ input,select,textarea{background:var(--field);border:1px solid var(--line);borde
 @media(max-width:390px){.nav{gap:2px;padding:5px}.nav button{padding-left:0;padding-right:0;gap:4px}.nav button span{font-size:8px;letter-spacing:-.02em}}
 @media(max-width:340px){.nav{width:calc(100% - 10px);gap:1px;padding:4px}.nav button svg{width:20px;height:20px;flex-basis:20px}.nav button span{font-size:7.5px}}
 
+
+/* Life System-inspired refinement: structured, calm, monochrome */
+:root{--bg:#080809;--card:#111113;--ink:#f5f5f7;--mute:#929298;--line:#29292e;--acc:#f5f5f7;--accInk:#111;--ok:#d8d8dc;--warn:#aaa;--bad:#fff;--soft:#1b1b1e;--edge:#343438;--field:#151517;--nav:rgba(17,17,19,.97);--sheet:#151517}
+html,body{background:#080809}
+body{background:radial-gradient(ellipse at 50% -24%,#1b1b1e 0%,transparent 52%),#080809}
+#app{max-width:660px;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:calc(126px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(34px,8vw,42px);font-weight:730;letter-spacing:-.06em;line-height:1.04;margin:8px 0 8px}
+h2{font-size:16px;font-weight:680;letter-spacing:-.025em}
+.glass-caption{margin:0 0 22px;font-size:13px;color:#8e8e95;letter-spacing:.005em}
+.card{background:#111113;border:1px solid #28282d;border-radius:21px;padding:19px;margin:0 0 14px;box-shadow:0 8px 28px #0003;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card>.row:first-child{margin-bottom:10px}
+.item{border-color:#29292e}
+input,select,textarea{background:#151517;border:1px solid #303035;border-radius:12px}
+.btn{background:#19191c;border:1px solid #303035;border-radius:13px;box-shadow:none;transition:background .22s ease,border-color .22s ease,transform .24s cubic-bezier(.2,.7,.2,1)}
+.btn.primary{background:#f5f5f7;color:#101012;border-color:#f5f5f7}
+.btn:active,.seg button:active,.nav button:active{transform:scale(.97)}
+.seg{background:#141416;border:1px solid #29292e;border-radius:14px}
+.seg button{transition:background .22s ease,color .22s ease,transform .22s cubic-bezier(.2,.7,.2,1)}
+.seg button.on{background:#f5f5f7;color:#111;border-color:#f5f5f7}
+.bar{height:5px;background:#242428;overflow:hidden}
+.bar i{background:#d7d7dc;border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.metric-tile{background:#151517;border:1px solid #29292e;border-radius:16px}
+.nav{background:rgba(17,17,19,.97);border:1px solid #303035;border-radius:24px;box-shadow:0 9px 30px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav button{transition:color .22s ease,background .25s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
+.nav button.on{background:#242427;color:#fff;box-shadow:inset 0 1px 0 #ffffff0d}
+.sheet{background:#151517;border:1px solid #303035;border-radius:25px 25px 0 0}
+.glass-fold{border-color:#29292e}
+.glass-fold summary{min-height:48px}
+.glass-fold summary:after{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.template-accordion{border-top:1px solid #29292e}
+.template-accordion:last-child{border-bottom:1px solid #29292e}
+.template-accordion summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;cursor:pointer;list-style:none;font-weight:650;font-size:15px}
+.template-accordion summary::-webkit-details-marker{display:none}
+.template-accordion summary:after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:1.8px solid #a1a1a6;border-bottom:1.8px solid #a1a1a6;transform:rotate(45deg) translateY(-2px);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.template-accordion[open] summary:after{transform:rotate(225deg) translate(-2px,-1px)}
+.template-name{min-width:0;overflow-wrap:anywhere}
+.template-open-label{margin-left:auto;color:#85858c;font-size:11px;font-weight:500}
+.template-body{padding:0 0 15px;overflow:hidden}
+.template-body p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d0d0d4;font-size:14px;line-height:1.55;margin:0 0 12px}
+.template-body .row{gap:8px}
+@media(prefers-reduced-motion:no-preference){
+ #app{animation:ls-page-in .36s cubic-bezier(.2,.75,.25,1) both}
+ .card{animation:ls-card-in .42s cubic-bezier(.2,.75,.25,1) both}
+ .card:nth-of-type(2){animation-delay:.035s}.card:nth-of-type(3){animation-delay:.07s}.card:nth-of-type(4){animation-delay:.105s}
+ .template-accordion[open] .template-body{animation:ls-fold-in .25s cubic-bezier(.2,.7,.2,1) both}
+ .sheet{animation:ls-sheet-in .3s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes ls-page-in{from{opacity:.82;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ls-card-in{from{opacity:.7;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ls-fold-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ls-sheet-in{from{opacity:.8;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.template-accordion summary:after,.bar i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -305,7 +358,7 @@ function vToday(){
  html+='<div class="row between"><span>Сообщений (монтаж)</span><b>'+m.sent+' / '+g.msgs+'</b></div>'+bar(m.sent,g.msgs);
  html+='<div class="row between"><span>LEGO за месяц</span><b>'+money(ml)+' / '+money(g.legoMonth)+'</b></div>'+bar(ml,g.legoMonth)+'</div>';
  html+='<div class="card"><h2>Сигналы</h2>'+signals().map(function(s){return '<div class="sig">'+esc(s)+'</div>'}).join('')+'</div>';
- html+='<div class="card"><h2>Контрольные точки</h2>'+S.cps.map(function(c){var n=daysLeft(c.d);return '<div class="kv"><span>'+esc(c.t)+'<br><span class="mute">'+ruY(c.d)+'</span></span><b>'+(n<0?'срок прошёл, реши':n===0?'сегодня':n+' дн.')+'</b></div>'}).join('')+'</div>';
+ // Контрольные точки убраны из интерфейса; исходные данные остаются в резервной копии.
  return html;
 }
 
@@ -362,7 +415,7 @@ function vMore(){
  sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+' · решать с '+ruY(addDays(i.date,2))+'</div><select data-in="ideadec" data-k="'+k+'" style="margin-top:6px"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:6px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
  h+='</div><div class="card"><h2>Цели</h2>';
  [['minDays','Дней с минимумом в неделю'],['football','Занятий футболом в неделю'],['msgs','Сообщений в неделю'],['legoMonth','LEGO: выручка за месяц, ₽']].forEach(function(g){h+='<label>'+g[1]+'</label><input type="number" inputmode="numeric" data-in="goal" data-k="'+g[0]+'" value="'+S.goals[g[0]]+'">'});
- h+='<h2 style="margin-top:16px">Контрольные даты</h2>';
+ // Управление контрольными датами убрано из интерфейса; исходные данные не затрагиваются.
  S.cps.forEach(function(c,k){h+='<label>'+esc(c.t)+'</label><input type="date" data-in="cp" data-k="'+k+'" value="'+c.d+'">'});
  var back=S.lastBackup?'Последняя копия: '+ruY(S.lastBackup):'Копию ещё не делал';
  h+='</div><div class="card"><h2>Данные</h2><p class="mute">Все записи хранятся только в этом браузере на этом телефоне. Если очистить данные браузера или сменить телефон, они пропадут. Раз в неделю делай копию.</p><p class="mute">'+back+'</p><div class="row"><button class="btn primary" data-act="export">Скачать копию</button><button class="btn" data-act="copyall">Скопировать текстом</button></div><label>Восстановить из файла</label><input type="file" accept=".json,application/json" id="imp"><label>Или вставь текст копии</label><textarea id="impText"></textarea><button class="btn" style="margin-top:6px" data-act="importtext">Восстановить из текста</button></div>';
@@ -504,7 +557,7 @@ function b2(label,action,v){return '<button class="btn small" data-v2="'+action+
 function tableV2(title,key,items){var h='<div class="card"><h2>'+esc(title)+'</h2><table><tr><th>Вариант</th><th class="n">Отпр.</th><th class="n">Ответ</th><th class="n">%</th><th class="n">Интерес</th><th class="n">Оплата</th></tr>';unique(items.concat(S.msgs.map(function(m){return m[key]||'—'}))).forEach(function(it){var l=S.msgs.filter(function(m){return (m[key]||'—')===it}),r=l.filter(replied).length;h+='<tr><td>'+esc(it)+'</td><td class="n">'+l.length+'</td><td class="n">'+r+'</td><td class="n">'+pct(l.length?r/l.length:null)+'</td><td class="n">'+l.filter(interest).length+'</td><td class="n">'+l.filter(function(m){return groupOf(m)==='Оплата'}).length+'</td></tr>'});return h+'</table></div>'}
 function configCard(){var h='<div class="card"><h2>Справочники</h2><p class="mute">Можно добавлять и переименовывать варианты. Старые записи сохраняются.</p>';[['sources','Источники клиентов'],['channels','Каналы отправки'],['kinds','Типы адресатов'],['adStatus','Статусы поступления']].forEach(function(a){h+='<div class="item"><div class="row between"><b>'+a[1]+'</b>'+b2('+ Добавить','config-add',a[0])+'</div>';S.config[a[0]].forEach(function(x,i){h+='<div class="row between" style="margin-top:5px"><span>'+esc(x)+'</span>'+b2('Изменить','config-edit',a[0]+':'+i)+'</div>'});h+='</div>'});h+='<div class="item"><div class="row between"><b>Статусы ответов</b>'+b2('+ Добавить','status-add')+'</div>';S.config.status.forEach(function(s,i){h+='<div class="row between" style="margin-top:5px"><span>'+esc(s.name)+' <span class="mute">('+esc(s.group)+')</span></span>'+b2('Изменить','status-edit',i)+'</div>'});return h+'</div></div>'}
 vAnalysis=function(){refreshV2();var total=S.msgs.length,rep=S.msgs.filter(replied).length;var h='<h1>Разбор сообщений</h1><div class="card"><div class="kv"><span>Всего отправлено</span><b>'+total+'</b></div><div class="kv"><span>Ответов</span><b>'+rep+'</b></div><div class="kv"><span>% ответов</span><b>'+pct(total?rep/total:null)+'</b></div><p class="mute">При небольшом числе отправок не делай окончательных выводов. Меняй за раз один параметр.</p></div>';
- h+='<div class="card"><div class="row between"><h2>Шаблоны сообщений</h2>'+b2('+ Добавить','template-add')+'</div>';VERS.forEach(function(v){h+='<div class="item"><div class="row between"><b>'+esc(v)+'</b>'+b2('Редактировать','template-edit',v)+'</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(S.templates[v]||'Нет текста')+'</p>'+b2('Скопировать','template-copy',v)+'</div>'});h+='</div>';
+  h+='<div class="card template-library"><div class="row between"><div><h2 style="margin:0">Шаблоны для монтажа</h2><p class="mute" style="margin:6px 0 0">Нажми на шаблон, чтобы открыть его текст</p></div>'+b2('+ Добавить','template-add')+'</div>';VERS.forEach(function(v){h+='<details class="template-accordion"><summary><span class="template-name">'+esc(v)+'</span><span class="template-open-label">Открыть</span></summary><div class="template-body"><p>'+esc(S.templates[v]||'Нет текста')+'</p><div class="row">'+b2('Редактировать','template-edit',v)+b2('Скопировать','template-copy',v)+'</div></div></details>'});h+='</div>';
  return h+tableV2('По версии текста','ver',VERS)+tableV2('По типу адресата','kind',KINDS)+tableV2('По каналу отправки','channel',CHANS)+tableV2('По источнику клиента','source',S.config.sources)+configCard()};
 views.ana=vAnalysis;
 var oldRecV2=vRec;
