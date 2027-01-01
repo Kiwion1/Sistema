@@ -306,6 +306,53 @@ input:focus,select:focus,textarea:focus{border-color:#77777f;outline:2px solid #
 @media(max-width:370px){#app{padding-left:13px;padding-right:13px}.card{padding:15px;border-radius:18px}.nav button{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.btn,.nav button,.seg button{transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.7,.2,1)}}
 
+
+/* Life System-inspired refinement — simple, quiet, content-first */
+:root{--bg:#09090a;--card:#111113;--ink:#f2f2f3;--mute:#8d8d94;--line:#28282c;--soft:#171719;--field:#141416;--edge:#303034;--shadow:none}
+html,body{background:#09090a}
+body{background:#09090a}
+#app{max-width:660px;padding-left:19px;padding-right:19px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(30px,7vw,36px);font-weight:700;letter-spacing:-.045em;line-height:1.08;margin:8px 0 18px}
+h2{font-size:16px;font-weight:650;letter-spacing:-.018em}
+.card{background:transparent;border:0;border-bottom:1px solid #29292d;border-radius:0;padding:15px 0 18px;margin:0 0 8px;box-shadow:none}
+.card.hero-card{background:transparent}
+.card:last-child{border-bottom:0}
+.section-kicker,.lab{font-size:11px;letter-spacing:.015em;text-transform:none;color:#96969d;font-weight:600}
+.mute,.glass-caption{color:#8f8f96}
+.item{border:0;border-bottom:1px solid #26262a;border-radius:0;padding:12px 0;background:transparent}
+.item:last-child{border-bottom:0}
+.metric-grid{gap:7px}
+.metric-tile{background:#141416;border:0;border-radius:13px;padding:12px}
+.metric-value{font-size:24px;font-weight:680}
+input,select,textarea{background:#141416;border:1px solid #2b2b30;border-radius:10px;box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:#66666d;outline:none}
+.btn{background:#18181b;border:1px solid #303035;border-radius:10px;box-shadow:none;min-height:38px;font-weight:600}
+.btn.primary{background:#f0f0f1;color:#111;border-color:#f0f0f1}
+.btn.small{min-height:32px;padding:6px 10px;font-size:12px}
+.seg{background:#141416;border:1px solid #29292e;border-radius:11px;padding:3px}
+.seg button{border-radius:8px}
+.seg button.on{background:#e8e8ea;color:#111;box-shadow:none}
+.bar{height:5px;border-radius:10px;background:#28282c}
+.bar i{background:#e5e5e7;border-radius:10px}
+.nav{width:calc(100% - 24px);max-width:620px;bottom:calc(9px + env(safe-area-inset-bottom));padding:4px 5px;background:rgba(17,17,19,.97);border:1px solid #303035;border-radius:17px;box-shadow:0 5px 20px #0008;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);gap:2px}
+.nav button{min-height:49px;border-radius:12px;font-size:10px;color:#85858c;gap:2px}
+.nav button svg{width:19px;height:19px}
+.nav button.on{background:#29292d;color:#f5f5f6;box-shadow:none}
+.sheet{background:#141416;border:1px solid #303035;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #0008}
+.profile-intro{display:none!important}
+.template-library{padding-top:7px}
+.template-library>.row{align-items:center;margin-bottom:8px}
+.template-accordion{border-top:1px solid #29292d}
+.template-accordion:last-child{border-bottom:1px solid #29292d}
+.template-accordion summary{min-height:49px;font-size:14px;font-weight:600;gap:9px}
+.template-open-label{font-size:11px;color:#77777e}
+.template-body{padding-bottom:13px}
+.template-body p{font-size:13px;line-height:1.5;color:#c5c5ca}
+.template-body .btn{flex:0 1 auto}
+@media(max-width:370px){#app{padding-left:15px;padding-right:15px}.card{padding-top:13px;padding-bottom:15px}.nav button{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){.card,.item,.btn,.nav button,.template-accordion summary{transition:background .16s ease,border-color .16s ease,transform .16s ease}.btn:active,.nav button:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.card,.item,.btn,.nav button,.template-accordion summary{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -728,12 +775,11 @@ function vGoals(){var h='<h1>Цели</h1><div class="card"><div class="row betw
  var y=S.yearReview;h+='<div class="card"><div class="section-kicker">Рефлексия</div><h2>Итоги 2026 и цели на 2027</h2>'+[['done','Что я сделал за 2026'],['notDone','Что не успел сделать'],['mistakes','Главные ошибки'],['lessons','Чему меня научил 2026'],['fix','Что хочу исправить'],['introduce','Что хочу внедрить']].map(function(x){return '<label>'+x[1]+'</label><textarea data-in="year" data-k="'+x[0]+'">'+esc(y[x[0]]||'')+'</textarea>'}).join('')+'<h2 style="margin-top:18px">Три главные цели 2027</h2>'+[0,1,2].map(function(i){return '<label>Цель '+(i+1)+'</label><textarea data-in="year-goal" data-k="'+i+'">'+esc(y.goals[i]||'')+'</textarea>'}).join('')+'</div>';return h}
 function vProfile(){
  var h='<h1>Профиль</h1>';
- h+='<div class="card profile-intro"><div class="section-kicker">Личное пространство</div><h2 style="font-size:22px;margin:7px 0">Идеи, шаблоны и данные</h2><p class="mute" style="margin:0">Собранные материалы и настройки Sistema в одном месте.</p></div>';
  h+='<div class="card"><div class="row between"><h2>Идеи</h2><button class="btn small" data-act="add" data-v="ideas">＋ Записать</button></div>';
  sorted(S.ideas).forEach(function(i){var k=S.ideas.indexOf(i);h+='<div class="item"><b>'+esc(i.text)+'</b><div class="mute">'+ruY(i.date)+'</div><select data-in="ideadec" data-k="'+k+'"><option value="">Решение: ещё нет</option>'+DEC.map(function(o){return '<option'+(i.dec===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><button class="btn small danger" style="margin-top:7px" data-act="delidea" data-v="'+k+'">Удалить</button></div>'});
  h+='</div>';
  var templateKeys=Object.keys(S.templates||{});
- h+='<div class="card template-library"><div class="row between"><div><h2 style="margin:0">Шаблоны для монтажа</h2><p class="mute" style="margin:6px 0 0">Открой нужный шаблон, чтобы прочитать, изменить или скопировать текст.</p></div><button class="btn primary small" data-v2="template-add">＋ Добавить</button></div>';
+ h+='<div class="card template-library"><div class="row between"><h2 style="margin:0">Шаблоны для монтажа</h2><button class="btn small" data-v2="template-add">＋ Добавить</button></div>';
  if(templateKeys.length)templateKeys.forEach(function(k){h+='<details class="template-accordion"><summary><span class="template-name">'+esc(k)+'</span><span class="template-open-label">Открыть</span></summary><div class="template-body"><p>'+esc(S.templates[k]||'Нет текста')+'</p><div class="row"><button class="btn small" data-v2="template-edit" data-v="'+esc(k)+'">Редактировать</button><button class="btn small" data-v2="template-copy" data-v="'+esc(k)+'">Скопировать</button></div></div></details>'});
  else h+='<p class="mute" style="margin:16px 0 2px">Пока нет шаблонов. Добавь первый вариант сообщения.</p>';
  h+='</div>';
